@@ -12,3 +12,4 @@
 ^vignettes/precompile.R$
 ^vignettes/src$
 ^CRAN-SUBMISSION$
+^vignettes/articles$

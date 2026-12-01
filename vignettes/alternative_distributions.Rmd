@@ -13,8 +13,8 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>",
-  dpi = 150, fig.width = 8, fig.height = 6,
+  comment = "#>", dev = "svg", fig.ext = "svg",
+  fig.width = 8, fig.height = 6,
   fig.align = "center", out.width = "75%"
 )
 ```

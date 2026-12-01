@@ -21,7 +21,7 @@ cov_matrix <- function(S, OMEGA) {
   if (length(S) != nrow(OMEGA)) {
     stop("Dimensions of `S` and `OMEGA` must match.")
   }
-  
+
   if (length(S) == 1) {
     S %*% OMEGA %*% S
   } else {
@@ -159,7 +159,7 @@ sim_metad <- function(
   ) {
     stop("Error: `c2_0_diff` and `c2_1_diff` must be positive vectors of the same length.")
   }
-  
+
   if (response_specific) {
     if (length(M_0) != 1 || length(M_1) != 1 || !is.numeric(M_0) || !is.numeric(M_1)) {
       stop("Error: `M_0` and `M_1` must single numbers.")
@@ -171,7 +171,7 @@ sim_metad <- function(
     M_0 <- M
     M_1 <- M
   }
-  
+
   meta_dprime_0 <- M_0 * dprime
   meta_dprime_1 <- M_1 * dprime
   meta_c <- NULL
@@ -199,7 +199,8 @@ sim_metad <- function(
       theta = rsmetad_pmf(
         first(.data$stimulus), dprime, c,
         meta_dprime_0, meta_dprime_1, meta_c_0, meta_c_1,
-        meta_c2_0, meta_c2_1, lcdf = lcdf, lccdf = lccdf
+        meta_c2_0, meta_c2_1,
+        lcdf = lcdf, lccdf = lccdf
       ),
       theta_1 = ifelse(
         .data$response,
@@ -295,7 +296,7 @@ sim_metad_condition <- function(
   c2_1_diff = list(rep(.5, 3), rep(.5, 3)),
   metac_absolute = TRUE, summarize = FALSE,
   lcdf = normal_lcdf, lccdf = normal_lccdf,
-  M_0 = rep(1, 2), M_1 = rep(1, 2), response_specific=FALSE
+  M_0 = rep(1, 2), M_1 = rep(1, 2), response_specific = FALSE
 ) {
   check_installed("purrr", reason = "to use `purrr::pmap`")
 
@@ -304,7 +305,7 @@ sim_metad_condition <- function(
     M_0 <- M
     M_1 <- M
   }
-  
+
   tibble(
     condition = seq_along(dprime),
     dprime = dprime, c = c,
@@ -316,14 +317,16 @@ sim_metad_condition <- function(
         .data$dprime, .data$c, .data$M_0, .data$M_1,
         .data$c2_0_diff, .data$c2_1_diff
       ),
-      function(d, c , m0, m1, c2_0, c2_1) sim_metad(
-        N_trials = N_trials, dprime = d, c = c,
-        M_0 = m0, M_1 = m1,
-        c2_0_diff = c2_0, c2_1_diff = c2_1,
-        metac_absolute = metac_absolute, summarize = summarize,
-        lcdf = lcdf, lccdf = lccdf,
-        response_specific=TRUE
-      )
+      function(d, c, m0, m1, c2_0, c2_1) {
+        sim_metad(
+          N_trials = N_trials, dprime = d, c = c,
+          M_0 = m0, M_1 = m1,
+          c2_0_diff = c2_0, c2_1_diff = c2_1,
+          metac_absolute = metac_absolute, summarize = summarize,
+          lcdf = lcdf, lccdf = lccdf,
+          response_specific = TRUE
+        )
+      }
     )) |>
     select("condition", "data") |>
     tidyr::unnest("data")
@@ -405,7 +408,7 @@ sim_metad_participant <- function(
   mean_z_c2_1 = rep(-1, 3), sd_z_c2_1 = rep(.1, 3), r_z_c2_1 = diag(3),
   metac_absolute = TRUE, allow_negative_values = FALSE, summarize = FALSE,
   lcdf = normal_lcdf, lccdf = normal_lccdf,
-  mean_M_0 = 0, sd_M_0 = .5, mean_M_1 = 0, sd_M_1 = .5, response_specific=FALSE
+  mean_M_0 = 0, sd_M_0 = .5, mean_M_1 = 0, sd_M_1 = .5, response_specific = FALSE
 ) {
   check_installed("purrr", reason = "to use `purrr::map` and `purrr::pmap`")
 
@@ -416,7 +419,7 @@ sim_metad_participant <- function(
     sd_M_0 <- sd_M
     sd_M_1 <- sd_M
   }
-  
+
   d <- tidyr::expand_grid(participant = 1:N_participants) |>
     mutate(
       dprime = rnorm(n(), mean_dprime, sd_dprime),
@@ -454,14 +457,16 @@ sim_metad_participant <- function(
         .data$dprime, .data$c, .data$M_0, .data$M_1,
         .data$c2_0_diff, .data$c2_1_diff
       ),
-      function(d, c , m0, m1, c2_0, c2_1) sim_metad(
-        N_trials = N_trials, dprime = d, c = c,
-        M_0 = m0, M_1 = m1,
-        c2_0_diff = c2_0, c2_1_diff = c2_1,
-        metac_absolute = metac_absolute, summarize = summarize,
-        lcdf = lcdf, lccdf = lccdf,
-        response_specific=TRUE
-      )
+      function(d, c, m0, m1, c2_0, c2_1) {
+        sim_metad(
+          N_trials = N_trials, dprime = d, c = c,
+          M_0 = m0, M_1 = m1,
+          c2_0_diff = c2_0, c2_1_diff = c2_1,
+          metac_absolute = metac_absolute, summarize = summarize,
+          lcdf = lcdf, lccdf = lccdf,
+          response_specific = TRUE
+        )
+      }
     )) |>
     select("participant", "data") |>
     tidyr::unnest("data")
@@ -557,7 +562,7 @@ sim_metad_participant_condition <- function(
   lcdf = normal_lcdf, lccdf = normal_lccdf,
   mean_M_0 = rep(0, 2), sd_M_0 = rep(.5, 2), r_M_0 = diag(2),
   mean_M_1 = rep(0, 2), sd_M_1 = rep(.5, 2), r_M_1 = diag(2),
-  response_specific=FALSE
+  response_specific = FALSE
 ) {
   check_installed("purrr", reason = "to use `purrr::map_dbl`, `purrr::map` and `purrr::pmap`")
 
@@ -580,10 +585,10 @@ sim_metad_participant_condition <- function(
   sigma_M_1 <- cov_matrix(sd_M_1, r_M_1)
 
   # helper function to select columns of a multivariate variable X
-  mapmv <- function(column_index, X, map_fn=purrr::map_dbl) {
+  mapmv <- function(column_index, X, map_fn = purrr::map_dbl) {
     map_fn(column_index, function(i, param) param[, i], X)
   }
-  
+
   d <- tidyr::expand_grid(
     participant = 1:N_participants,
     condition = seq_along(mean_dprime)
@@ -605,7 +610,7 @@ sim_metad_participant_condition <- function(
           L_sigma_z_c2_0_confidence,
           L_sigma_z_c2_0_condition
         )),
-        map_fn=purrr::map
+        map_fn = purrr::map
       ),
       c2_1_diff = mapmv(
         .data$condition,
@@ -614,11 +619,11 @@ sim_metad_participant_condition <- function(
           L_sigma_z_c2_1_confidence,
           L_sigma_z_c2_1_condition
         )),
-        map_fn=purrr::map
+        map_fn = purrr::map
       )
     ) |>
     ungroup()
-  
+
   if (!allow_negative_values) {
     d$M_0 <- exp(d$M_0)
     d$M_1 <- exp(d$M_1)
@@ -630,14 +635,16 @@ sim_metad_participant_condition <- function(
         .data$dprime, .data$c, .data$M_0, .data$M_1,
         .data$c2_0_diff, .data$c2_1_diff
       ),
-      function(d, c , m0, m1, c2_0, c2_1) sim_metad(
-        N_trials = N_trials, dprime = d, c = c,
-        M_0 = m0, M_1 = m1,
-        c2_0_diff = c2_0, c2_1_diff = c2_1,
-        metac_absolute = metac_absolute, summarize = summarize,
-        lcdf = lcdf, lccdf = lccdf,
-        response_specific=TRUE
-      )
+      function(d, c, m0, m1, c2_0, c2_1) {
+        sim_metad(
+          N_trials = N_trials, dprime = d, c = c,
+          M_0 = m0, M_1 = m1,
+          c2_0_diff = c2_0, c2_1_diff = c2_1,
+          metac_absolute = metac_absolute, summarize = summarize,
+          lcdf = lcdf, lccdf = lccdf,
+          response_specific = TRUE
+        )
+      }
     )) |>
     select("participant", "condition", "data") |>
     tidyr::unnest("data")

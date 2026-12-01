@@ -95,10 +95,14 @@ stancode_metad <- function(
       dist_fun("meta_c", "meta_mu", "lcdf")
     ), ";
     for (k in 2:K) {
-      lp2_1[k] = ", dist_fun("meta_c2_1[k-1]",
-        ifelse(response_specific, "meta_mu_1", "meta_mu"), "lccdf"), ";
-      lp2_0[k] = ", dist_fun("meta_c2_0[k-1]",
-        ifelse(response_specific, "meta_mu_0", "meta_mu"), "lcdf"), ";
+      lp2_1[k] = ", dist_fun(
+      "meta_c2_1[k-1]",
+      ifelse(response_specific, "meta_mu_1", "meta_mu"), "lccdf"
+    ), ";
+      lp2_0[k] = ", dist_fun(
+      "meta_c2_0[k-1]",
+      ifelse(response_specific, "meta_mu_0", "meta_mu"), "lcdf"
+    ), ";
 
       log_theta[K-k+2] = log_diff_exp(lp2_0[k-1], lp2_0[k]);
       log_theta[K+k-1] = log_diff_exp(lp2_1[k-1], lp2_1[k]);
@@ -129,17 +133,17 @@ stancode_metad <- function(
   int K = ", K, "; // number of confidence levels
 
   ", ifelse(response_specific,
-    paste0(
-      "real meta_dprime_0 = M_0 * dprime;
+      paste0(
+        "real meta_dprime_0 = M_0 * dprime;
   real meta_dprime_1 = M_1 * dprime;
   real meta_c_0 = ", ifelse(metac_absolute, "c", "M_0 * c"), ";
   real meta_c_1 = ", ifelse(metac_absolute, "c", "M_1 * c"), ";"
-    ),
-    paste0(
-      "real meta_dprime = M * dprime;
+      ),
+      paste0(
+        "real meta_dprime = M * dprime;
   real meta_c = ", ifelse(metac_absolute, "c", "M * c"), ";"
-    )
-  ),
+      )
+    ),
     "
   vector[K-1] meta_c2_0 = ",
     ifelse(response_specific, "meta_c_0", "meta_c"), " - cumulative_sum([",
@@ -162,7 +166,7 @@ stancode_metad <- function(
           "meta_dprime_0, meta_dprime_1, meta_c_0, meta_c_1",
           "meta_dprime, meta_c"
         ),
-",
+        ",
                                                      meta_c2_0, meta_c2_1));
 "
       ),
@@ -177,7 +181,7 @@ stancode_metad <- function(
           "meta_dprime_0, meta_dprime_1, meta_c_0, meta_c_1,",
           "meta_dprime, meta_c,"
         ),
-	"
+        "
                                                               meta_c2_0, meta_c2_1)) +
     multinomial", ifelse(logit, "_logit", ""), "_lpmf(Y[(2*K+1):(4*K)] |  metad_", distribution, "_pmf(1, dprime, c,
                                                                 ",
@@ -186,7 +190,7 @@ stancode_metad <- function(
           "meta_dprime_0, meta_dprime_1, meta_c_0, meta_c_1,",
           "meta_dprime, meta_c,"
         ),
-	"
+        "
                                                                 meta_c2_0, meta_c2_1));
 "
       )
@@ -378,6 +382,7 @@ normal_lccdf <-
   function(x, mu) pnorm(x, mean = mu, log.p = TRUE, lower.tail = FALSE)
 
 #' Generate (log) probability simplex over the joint type 1/type 2 responses
+#' using the response-specific meta-d' model
 #' @param stimulus the stimulus (0 or 1)
 #' @param dprime the type 1 sensitivity
 #' @param c the type 1 response criterion
@@ -402,8 +407,10 @@ normal_lccdf <-
 #' for response \eqn{R} and confidence \eqn{C} given stimulus \eqn{S},
 #' as defined by the meta-d' model.
 #' @examples
-#' metad_pmf(
-#'   stimulus = 0, dprime = 2, c = .5, meta_dprime = 1, meta_c = .5,
+#' rsmetad_pmf(
+#'   stimulus = 0, dprime = 2, c = .5,
+#'   meta_dprime_0 = 1, meta_dprime_1 = 1,
+#'   meta_c_0 = .5, meta_c_1 = .5,
 #'   meta_c2_0 = c(0, -.5), meta_c2_1 = c(1, 1.5)
 #' )
 #' @export
@@ -416,8 +423,8 @@ rsmetad_pmf <- function(
 ) {
   if (!is.numeric(stimulus) || stimulus < 0 || stimulus > 1 ||
     (stimulus > 0 && stimulus < 1)) {
-      stop(paste0("Stimulus should be `0` or `1`, but is ", stimulus))
-    }
+    stop(paste0("Stimulus should be `0` or `1`, but is ", stimulus))
+  }
   if (!all(
     length(dprime) == 1, length(c) == 1,
     length(meta_dprime_0) == 1, length(meta_dprime_1) == 1,
@@ -432,8 +439,8 @@ rsmetad_pmf <- function(
     length(meta_c2_0) != length(meta_c2_1) ||
     !all(diff(c(meta_c_0, meta_c2_0)) < 0) ||
     !all(diff(c(meta_c_1, meta_c2_1)) > 0)) {
-      stop("Error: `meta_c2_0` and meta_c2_1` must be ordered vectors of the same length constrained by `meta_c_0` and `meta_c_1`.")
-    }
+    stop("Error: `meta_c2_0` and meta_c2_1` must be ordered vectors of the same length constrained by `meta_c_0` and `meta_c_1`.")
+  }
 
   # number of confidence levels
   K <- length(meta_c2_0) + 1
@@ -509,11 +516,11 @@ metad_pmf <- function(
 ) {
   if (!is.numeric(stimulus) || stimulus < 0 || stimulus > 1 ||
     (stimulus > 0 && stimulus < 1)) {
-      stop(paste0("Stimulus should be `0` or `1`, but is ", stimulus))
-    }
+    stop(paste0("Stimulus should be `0` or `1`, but is ", stimulus))
+  }
   if (!all(
     length(dprime) == 1, length(c) == 1,
-    length(meta_dprime) == 1, length(meta_c) == 1, 
+    length(meta_dprime) == 1, length(meta_c) == 1,
     is.numeric(dprime), is.numeric(c),
     is.numeric(meta_dprime), is.numeric(meta_c)
   )) {
@@ -523,15 +530,15 @@ metad_pmf <- function(
     length(meta_c2_0) != length(meta_c2_1) ||
     !all(diff(c(meta_c, meta_c2_0)) < 0) ||
     !all(diff(c(meta_c, meta_c2_1)) > 0)) {
-      stop("Error: `meta_c2_0` and meta_c2_1` must be ordered vectors of the same length constrained by `meta_c`.")
-    }
+    stop("Error: `meta_c2_0` and meta_c2_1` must be ordered vectors of the same length constrained by `meta_c`.")
+  }
 
   rsmetad_pmf(
-    stimulus=stimulus, dprime=dprime, c=c,
-    meta_dprime_0=meta_dprime, meta_dprime_1=meta_dprime,
-    meta_c_0=meta_c, meta_c_1=meta_c,
-    meta_c2_0=meta_c2_0, meta_c2_1=meta_c2_1,
-    lcdf=lcdf, lccdf=lccdf, log=log
+    stimulus = stimulus, dprime = dprime, c = c,
+    meta_dprime_0 = meta_dprime, meta_dprime_1 = meta_dprime,
+    meta_c_0 = meta_c, meta_c_1 = meta_c,
+    meta_c2_0 = meta_c2_0, meta_c2_1 = meta_c2_1,
+    lcdf = lcdf, lccdf = lccdf, log = log
   )
 }
 
@@ -669,16 +676,16 @@ posterior_epred_metad <- function(prep) {
             meta_dprime_0[s, i], meta_dprime_1[s, i],
             meta_c_0[s, i], meta_c_1[s, i],
             meta_c2_0[s, i, ], meta_c2_1[s, i, ],
-	    lcdf = lcdf, lccdf = lccdf
-	  )
+            lcdf = lcdf, lccdf = lccdf
+          )
         p[s, i, (2 * K + 1):(4 * K)] <-
           rsmetad_pmf(
             1, dprime[s, i], c1[s, i],
             meta_dprime_0[s, i], meta_dprime_1[s, i],
             meta_c_0[s, i], meta_c_1[s, i],
             meta_c2_0[s, i, ], meta_c2_1[s, i, ],
-	    lcdf = lcdf, lccdf = lccdf
-	  )
+            lcdf = lcdf, lccdf = lccdf
+          )
       }
     }
   } else if (ll == "categorical") {
@@ -708,8 +715,6 @@ posterior_epred_metad <- function(prep) {
 #' @keywords internal
 #' @noRd
 lp_metad <- function(i, prep) {
-  prep <<- prep
-
   # get (potentially) response-specific M-ratios
   M_0 <- NULL
   M_1 <- NULL
@@ -876,11 +881,13 @@ posterior_predict_metad <- function(i, prep, ...) {
   rbind(
     apply(
       p[, 1:(ncol(p) / 2), drop = FALSE],
-      1, rmultinom, n = 1, size = N_0
+      1, rmultinom,
+      n = 1, size = N_0
     ),
     apply(
       p[, (ncol(p) / 2 + 1):ncol(p), drop = FALSE],
-      1, rmultinom, n = 1, size = N_1
+      1, rmultinom,
+      n = 1, size = N_1
     )
   ) |>
     t()
@@ -947,7 +954,7 @@ metad <- function(
   )
   links <- c("identity", "identity", rep("log", 2 * k))
   lbs <- c(NA, NA, rep(0, 2 * k))
-  
+
   if (response_specific) {
     dpars <- c("mu", "Mzero", dpars)
     links <- c(link, link, links)
@@ -957,7 +964,7 @@ metad <- function(
     links <- c(link, links)
     lbs <- c(lb, lbs)
   }
-  
+
   custom_family(
     name = paste0(
       ifelse(response_specific, "rs", ""),

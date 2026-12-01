@@ -97,20 +97,21 @@ d <- expand_grid(
 
 ```
 #> # A tibble: 2,500 × 16
-#>    participant  item trial stimulus response correct confidence dprime      c meta_dprime      M
-#>          <int> <int> <int>    <int>    <int>   <int>      <int>  <dbl>  <dbl>       <dbl>  <dbl>
-#>  1           1     1     1        0        1       0          3  1.25  -0.672      -0.326 -0.261
-#>  2           1     1     1        1        1       1          3  1.25  -0.672      -0.326 -0.261
-#>  3           1     2     1        0        0       1          2  1.03  -0.988      -0.246 -0.239
-#>  4           1     2     1        1        1       1          3  1.03  -0.988      -0.246 -0.239
-#>  5           1     3     1        0        1       0          3  0.604 -0.305      -0.203 -0.336
-#>  6           1     3     1        1        1       1          3  0.604 -0.305      -0.203 -0.336
-#>  7           1     4     1        0        0       1          1  1.97   0.786      -0.479 -0.244
-#>  8           1     4     1        1        0       0          3  1.97   0.786      -0.479 -0.244
-#>  9           1     5     1        0        0       1          2  1.16   0.479      -0.349 -0.300
-#> 10           1     5     1        1        1       1          1  1.16   0.479      -0.349 -0.300
+#>    participant  item trial stimulus response correct confidence dprime      c
+#>          <int> <int> <int>    <int>    <int>   <int>      <int>  <dbl>  <dbl>
+#>  1           1     1     1        0        0       1          3   1.18 -0.167
+#>  2           1     1     1        1        1       1          3   1.18 -0.167
+#>  3           1     2     1        0        0       1          3   1.32 -0.587
+#>  4           1     2     1        1        1       1          3   1.32 -0.587
+#>  5           1     3     1        0        0       1          3   1.02 -0.516
+#>  6           1     3     1        1        1       1          1   1.02 -0.516
+#>  7           1     4     1        0        0       1          2   1.85 -0.640
+#>  8           1     4     1        1        1       1          3   1.85 -0.640
+#>  9           1     5     1        0        0       1          2   1.03 -0.137
+#> 10           1     5     1        1        1       1          1   1.03 -0.137
 #> # ℹ 2,490 more rows
-#> # ℹ 5 more variables: meta_c2_0 <list>, meta_c2_1 <list>, theta <dbl>, theta_1 <dbl>, theta_2 <dbl>
+#> # ℹ 7 more variables: meta_dprime <dbl>, M <dbl>, meta_c2_0 <list>,
+#> #   meta_c2_1 <list>, theta <dbl>, theta_1 <dbl>, theta_2 <dbl>
 ```
 
 Don't worry about the details of the simulation code- what matters is that we have a data set with repeated measures for participants:
@@ -161,20 +162,20 @@ If we would like, we can use the `fit_metad` function on this data with particip
 aggregate_metad(d, participant, item)
 #> `hmetad` has inferred that there are K=3 confidence levels in the data. If this is incorrect, please set this manually using the argument `K=<K>`
 #> # A tibble: 1,250 × 5
-#>    participant  item   N_0   N_1 N[,"N_0_1"] [,"N_0_2"] [,"N_0_3"] [,"N_0_4"] [,"N_0_5"] [,"N_0_6"]
-#>          <int> <int> <int> <int>       <int>      <int>      <int>      <int>      <int>      <int>
-#>  1           1     1     1     1           0          0          0          0          0          1
-#>  2           1     2     1     1           0          1          0          0          0          0
-#>  3           1     3     1     1           0          0          0          0          0          1
-#>  4           1     4     1     1           0          0          1          0          0          0
-#>  5           1     5     1     1           0          1          0          0          0          0
-#>  6           1     6     1     1           0          0          1          0          0          0
-#>  7           1     7     1     1           1          0          0          0          0          0
-#>  8           1     8     1     1           0          0          1          0          0          0
-#>  9           1     9     1     1           0          0          0          0          0          1
-#> 10           1    10     1     1           0          0          1          0          0          0
+#>    participant  item   N_0   N_1 N[,"N_0_1"] [,"N_0_2"] [,"N_0_3"] [,"N_0_4"]
+#>          <int> <int> <int> <int>       <int>      <int>      <int>      <int>
+#>  1           1     1     1     1           1          0          0          0
+#>  2           1     2     1     1           1          0          0          0
+#>  3           1     3     1     1           1          0          0          0
+#>  4           1     4     1     1           0          1          0          0
+#>  5           1     5     1     1           0          1          0          0
+#>  6           1     6     1     1           0          0          0          0
+#>  7           1     7     1     1           1          0          0          0
+#>  8           1     8     1     1           1          0          0          0
+#>  9           1     9     1     1           1          0          0          0
+#> 10           1    10     1     1           1          0          0          0
 #> # ℹ 1,240 more rows
-#> # ℹ 1 more variable: N[7:12] <int>
+#> # ℹ 1 more variable: N[5:12] <int>
 ```
 
 As you can see, the aggregated data set has 1250 rows (with two observations per row), which is not much smaller than the trial-level data that we started with! So, in this case, it will probably be easier *not* to aggregate our data. Nevertheless, there is nothing stopping us from fitting the model like normal:^[Note that in practice, fitting hierarchical models will usually require setting informed priors and adjusting the Stan sampler settings.]
@@ -200,7 +201,7 @@ m.multinomial <- fit_metad(
       metac2one1diff + metac2one2diff ~
       1 + (1 | participant) + (1 | item)
   ),
-  data = d, init = 0, cores = 4, prior = priors
+  data = d, init = 0, cores = 4, prior = priors, refresh = 0
 )
 ```
 
@@ -221,34 +222,58 @@ m.multinomial <- fit_metad(
 #> 
 #> Multilevel Hyperparameters:
 #> ~item (Number of levels: 25) 
-#>                               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)                     3.77      0.61     2.63     5.03 1.00     3090     2051
-#> sd(dprime_Intercept)              0.62      0.16     0.37     0.99 1.01      818     1551
-#> sd(c_Intercept)                   0.60      0.09     0.44     0.82 1.01      705     1089
-#> sd(metac2zero1diff_Intercept)     0.24      0.10     0.05     0.46 1.01      623      414
-#> sd(metac2zero2diff_Intercept)     0.07      0.06     0.00     0.21 1.00     1406     1055
-#> sd(metac2one1diff_Intercept)      0.09      0.07     0.00     0.25 1.00     1348     2050
-#> sd(metac2one2diff_Intercept)      0.11      0.07     0.00     0.28 1.00     1201     1405
+#>                               Estimate Est.Error l-95% CI u-95% CI Rhat
+#> sd(Intercept)                     3.47      0.64     2.26     4.74 1.00
+#> sd(dprime_Intercept)              0.47      0.12     0.27     0.75 1.00
+#> sd(c_Intercept)                   0.67      0.11     0.49     0.93 1.00
+#> sd(metac2zero1diff_Intercept)     0.10      0.07     0.00     0.27 1.00
+#> sd(metac2zero2diff_Intercept)     0.07      0.05     0.00     0.20 1.00
+#> sd(metac2one1diff_Intercept)      0.06      0.05     0.00     0.18 1.00
+#> sd(metac2one2diff_Intercept)      0.17      0.10     0.01     0.39 1.00
+#>                               Bulk_ESS Tail_ESS
+#> sd(Intercept)                     3621     2631
+#> sd(dprime_Intercept)              1192     2032
+#> sd(c_Intercept)                    486      895
+#> sd(metac2zero1diff_Intercept)     1026     1314
+#> sd(metac2zero2diff_Intercept)     1760     1676
+#> sd(metac2one1diff_Intercept)      2134     1914
+#> sd(metac2one2diff_Intercept)       751     1200
 #> 
 #> ~participant (Number of levels: 50) 
-#>                               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)                     0.33      0.26     0.01     0.96 1.00     2344     1967
-#> sd(dprime_Intercept)              0.34      0.11     0.12     0.55 1.01      747      448
-#> sd(c_Intercept)                   0.28      0.04     0.20     0.37 1.00     1394     2236
-#> sd(metac2zero1diff_Intercept)     0.28      0.09     0.08     0.45 1.01      445      224
-#> sd(metac2zero2diff_Intercept)     0.13      0.08     0.01     0.31 1.00      808     1241
-#> sd(metac2one1diff_Intercept)      0.31      0.09     0.13     0.48 1.00      890      994
-#> sd(metac2one2diff_Intercept)      0.21      0.09     0.03     0.38 1.00      759      738
+#>                               Estimate Est.Error l-95% CI u-95% CI Rhat
+#> sd(Intercept)                     0.32      0.26     0.01     0.95 1.00
+#> sd(dprime_Intercept)              0.40      0.09     0.22     0.60 1.00
+#> sd(c_Intercept)                   0.36      0.05     0.28     0.46 1.00
+#> sd(metac2zero1diff_Intercept)     0.25      0.08     0.07     0.40 1.00
+#> sd(metac2zero2diff_Intercept)     0.18      0.08     0.02     0.35 1.00
+#> sd(metac2one1diff_Intercept)      0.23      0.08     0.06     0.39 1.00
+#> sd(metac2one2diff_Intercept)      0.33      0.09     0.15     0.52 1.00
+#>                               Bulk_ESS Tail_ESS
+#> sd(Intercept)                     2635     1890
+#> sd(dprime_Intercept)              1207     1336
+#> sd(c_Intercept)                   1211     1934
+#> sd(metac2zero1diff_Intercept)      862      599
+#> sd(metac2zero2diff_Intercept)      827      949
+#> sd(metac2one1diff_Intercept)      1095      783
+#> sd(metac2one2diff_Intercept)      1330     1314
 #> 
 #> Regression Coefficients:
-#>                           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept                    -0.47      0.26    -0.96     0.04 1.00     3426     3142
-#> dprime_Intercept              1.16      0.16     0.80     1.45 1.00      743     1227
-#> c_Intercept                  -0.16      0.11    -0.37     0.07 1.00      493      877
-#> metac2zero1diff_Intercept    -0.78      0.07    -0.91    -0.64 1.01     1568     2256
-#> metac2zero2diff_Intercept    -0.76      0.05    -0.86    -0.67 1.00     3849     3025
-#> metac2one1diff_Intercept     -0.84      0.06    -0.96    -0.72 1.00     2262     2593
-#> metac2one2diff_Intercept     -0.76      0.06    -0.86    -0.64 1.00     2839     2443
+#>                           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+#> Intercept                    -0.50      0.26    -1.03     0.00 1.00     3681
+#> dprime_Intercept              1.02      0.13     0.73     1.25 1.00     1297
+#> c_Intercept                   0.24      0.13    -0.02     0.51 1.00      423
+#> metac2zero1diff_Intercept    -0.76      0.06    -0.86    -0.65 1.00     2738
+#> metac2zero2diff_Intercept    -0.73      0.05    -0.83    -0.63 1.00     3814
+#> metac2one1diff_Intercept     -0.74      0.05    -0.84    -0.63 1.00     3308
+#> metac2one2diff_Intercept     -0.76      0.07    -0.89    -0.61 1.00     2305
+#>                           Tail_ESS
+#> Intercept                     2621
+#> dprime_Intercept              1931
+#> c_Intercept                    806
+#> metac2zero1diff_Intercept     2871
+#> metac2zero2diff_Intercept     3157
+#> metac2one1diff_Intercept      2867
+#> metac2one2diff_Intercept      2721
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -273,21 +298,22 @@ d <- d |>
 
 ```
 #> # A tibble: 2,500 × 17
-#>    participant  item trial stimulus joint_response response correct confidence dprime      c
-#>          <int> <int> <int>    <int>          <int>    <int>   <int>      <int>  <dbl>  <dbl>
-#>  1           1     1     1        0              6        1       0          3  1.25  -0.672
-#>  2           1     1     1        1              6        1       1          3  1.25  -0.672
-#>  3           1     2     1        0              2        0       1          2  1.03  -0.988
-#>  4           1     2     1        1              6        1       1          3  1.03  -0.988
-#>  5           1     3     1        0              6        1       0          3  0.604 -0.305
-#>  6           1     3     1        1              6        1       1          3  0.604 -0.305
-#>  7           1     4     1        0              3        0       1          1  1.97   0.786
-#>  8           1     4     1        1              1        0       0          3  1.97   0.786
-#>  9           1     5     1        0              2        0       1          2  1.16   0.479
-#> 10           1     5     1        1              4        1       1          1  1.16   0.479
+#>    participant  item trial stimulus joint_response response correct confidence
+#>          <int> <int> <int>    <int>          <int>    <int>   <int>      <int>
+#>  1           1     1     1        0              1        0       1          3
+#>  2           1     1     1        1              6        1       1          3
+#>  3           1     2     1        0              1        0       1          3
+#>  4           1     2     1        1              6        1       1          3
+#>  5           1     3     1        0              1        0       1          3
+#>  6           1     3     1        1              4        1       1          1
+#>  7           1     4     1        0              2        0       1          2
+#>  8           1     4     1        1              6        1       1          3
+#>  9           1     5     1        0              2        0       1          2
+#> 10           1     5     1        1              4        1       1          1
 #> # ℹ 2,490 more rows
-#> # ℹ 7 more variables: meta_dprime <dbl>, M <dbl>, meta_c2_0 <list>, meta_c2_1 <list>, theta <dbl>,
-#> #   theta_1 <dbl>, theta_2 <dbl>
+#> # ℹ 9 more variables: dprime <dbl>, c <dbl>, meta_dprime <dbl>, M <dbl>,
+#> #   meta_c2_0 <list>, meta_c2_1 <list>, theta <dbl>, theta_1 <dbl>,
+#> #   theta_2 <dbl>
 ```
 
 
@@ -303,7 +329,7 @@ m.categorical <- fit_metad(
       metac2one1diff + metac2one2diff ~
       1 + (1 | participant) + (1 | item)
   ),
-  data = d, categorical = TRUE, init = 0, cores = 4, prior = priors
+  data = d, categorical = TRUE, init = 0, cores = 4, prior = priors, refresh = 0
 )
 ```
 
@@ -324,34 +350,58 @@ m.categorical <- fit_metad(
 #> 
 #> Multilevel Hyperparameters:
 #> ~item (Number of levels: 25) 
-#>                               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)                     3.77      0.63     2.59     5.08 1.00     3879     2953
-#> sd(dprime_Intercept)              0.63      0.16     0.36     1.00 1.01      725     1359
-#> sd(c_Intercept)                   0.60      0.10     0.44     0.82 1.01      802     1648
-#> sd(metac2zero1diff_Intercept)     0.24      0.10     0.04     0.44 1.00      703      722
-#> sd(metac2zero2diff_Intercept)     0.07      0.06     0.00     0.21 1.00     1862     2128
-#> sd(metac2one1diff_Intercept)      0.09      0.07     0.00     0.25 1.00     1105     1535
-#> sd(metac2one2diff_Intercept)      0.10      0.07     0.00     0.27 1.00     1320     1739
+#>                               Estimate Est.Error l-95% CI u-95% CI Rhat
+#> sd(Intercept)                     3.47      0.63     2.33     4.78 1.00
+#> sd(dprime_Intercept)              0.47      0.12     0.28     0.75 1.00
+#> sd(c_Intercept)                   0.67      0.11     0.49     0.90 1.01
+#> sd(metac2zero1diff_Intercept)     0.10      0.07     0.00     0.26 1.00
+#> sd(metac2zero2diff_Intercept)     0.07      0.05     0.00     0.20 1.00
+#> sd(metac2one1diff_Intercept)      0.07      0.05     0.00     0.19 1.00
+#> sd(metac2one2diff_Intercept)      0.17      0.11     0.01     0.41 1.00
+#>                               Bulk_ESS Tail_ESS
+#> sd(Intercept)                     4846     2940
+#> sd(dprime_Intercept)              1044     1794
+#> sd(c_Intercept)                    821     1488
+#> sd(metac2zero1diff_Intercept)     1105     1775
+#> sd(metac2zero2diff_Intercept)     1706     2089
+#> sd(metac2one1diff_Intercept)      1783     1983
+#> sd(metac2one2diff_Intercept)       918     1503
 #> 
 #> ~participant (Number of levels: 50) 
-#>                               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)                     0.33      0.26     0.01     0.96 1.00     2513     1621
-#> sd(dprime_Intercept)              0.34      0.10     0.12     0.54 1.00      967      659
-#> sd(c_Intercept)                   0.28      0.04     0.20     0.36 1.00     1643     2665
-#> sd(metac2zero1diff_Intercept)     0.29      0.08     0.13     0.45 1.00     1046     1038
-#> sd(metac2zero2diff_Intercept)     0.13      0.08     0.01     0.31 1.01     1023     1512
-#> sd(metac2one1diff_Intercept)      0.31      0.09     0.15     0.49 1.00      922      651
-#> sd(metac2one2diff_Intercept)      0.21      0.09     0.02     0.38 1.01      762      882
+#>                               Estimate Est.Error l-95% CI u-95% CI Rhat
+#> sd(Intercept)                     0.31      0.24     0.01     0.92 1.00
+#> sd(dprime_Intercept)              0.40      0.09     0.23     0.59 1.00
+#> sd(c_Intercept)                   0.36      0.05     0.28     0.46 1.00
+#> sd(metac2zero1diff_Intercept)     0.24      0.09     0.04     0.40 1.01
+#> sd(metac2zero2diff_Intercept)     0.18      0.09     0.02     0.35 1.01
+#> sd(metac2one1diff_Intercept)      0.22      0.09     0.02     0.39 1.02
+#> sd(metac2one2diff_Intercept)      0.32      0.10     0.14     0.52 1.01
+#>                               Bulk_ESS Tail_ESS
+#> sd(Intercept)                     2705     1711
+#> sd(dprime_Intercept)              1285     1677
+#> sd(c_Intercept)                   1455     2543
+#> sd(metac2zero1diff_Intercept)      734      527
+#> sd(metac2zero2diff_Intercept)      698     1047
+#> sd(metac2one1diff_Intercept)       374      189
+#> sd(metac2one2diff_Intercept)       920      928
 #> 
 #> Regression Coefficients:
-#>                           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept                    -0.47      0.25    -0.98     0.03 1.00     4213     2674
-#> dprime_Intercept              1.15      0.17     0.77     1.43 1.01      874     1592
-#> c_Intercept                  -0.15      0.12    -0.38     0.08 1.00      608     1119
-#> metac2zero1diff_Intercept    -0.79      0.07    -0.92    -0.65 1.00     2215     2501
-#> metac2zero2diff_Intercept    -0.76      0.05    -0.86    -0.66 1.00     4528     2893
-#> metac2one1diff_Intercept     -0.84      0.06    -0.96    -0.72 1.00     2906     2269
-#> metac2one2diff_Intercept     -0.76      0.05    -0.86    -0.65 1.00     3840     3076
+#>                           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+#> Intercept                    -0.49      0.26    -0.99     0.02 1.00     5123
+#> dprime_Intercept              1.02      0.13     0.74     1.25 1.00     1558
+#> c_Intercept                   0.24      0.13    -0.02     0.49 1.00      549
+#> metac2zero1diff_Intercept    -0.76      0.06    -0.87    -0.65 1.00     3494
+#> metac2zero2diff_Intercept    -0.72      0.05    -0.82    -0.62 1.00     4627
+#> metac2one1diff_Intercept     -0.73      0.05    -0.84    -0.63 1.00     4091
+#> metac2one2diff_Intercept     -0.76      0.07    -0.89    -0.61 1.00     2543
+#>                           Tail_ESS
+#> Intercept                     3179
+#> dprime_Intercept              2037
+#> c_Intercept                   1238
+#> metac2zero1diff_Intercept     3029
+#> metac2zero2diff_Intercept     2858
+#> metac2one1diff_Intercept      3110
+#> metac2one2diff_Intercept      2838
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -373,13 +423,13 @@ To get the posterior estimates, we need to specify a dataset to make predictions
 roc1_rvars(m.multinomial, tibble(.row = 1), re_formula = NA)
 #> # A tibble: 5 × 6
 #> # Groups:   .row, joint_response, response, confidence [5]
-#>    .row joint_response response confidence          p_fa         p_hit
-#>   <int>          <int>    <int>      <int>    <rvar[1d]>    <rvar[1d]>
-#> 1     1              1        0          3  0.73 ± 0.046  0.94 ± 0.016
-#> 2     1              2        0          2  0.54 ± 0.053  0.87 ± 0.029
-#> 3     1              3        0          1  0.34 ± 0.050  0.77 ± 0.042
-#> 4     1              4        1          1  0.21 ± 0.040  0.59 ± 0.051
-#> 5     1              5        1          2  0.11 ± 0.027  0.39 ± 0.053
+#>    .row joint_response response confidence           p_fa         p_hit
+#>   <int>          <int>    <int>      <int>     <rvar[1d]>    <rvar[1d]>
+#> 1     1              1        0          3  0.621 ± 0.056  0.87 ± 0.032
+#> 2     1              2        0          2  0.418 ± 0.056  0.75 ± 0.047
+#> 3     1              3        0          1  0.228 ± 0.044  0.60 ± 0.056
+#> 4     1              4        1          1  0.120 ± 0.030  0.39 ± 0.055
+#> 5     1              5        1          2  0.053 ± 0.017  0.22 ± 0.044
 ```
 
 The process is exactly the same for the categorical model:
@@ -388,13 +438,13 @@ The process is exactly the same for the categorical model:
 roc1_rvars(m.categorical, tibble(.row = 1), re_formula = NA)
 #> # A tibble: 5 × 6
 #> # Groups:   .row, joint_response, response, confidence [5]
-#>    .row joint_response response confidence          p_fa         p_hit
-#>   <int>          <int>    <int>      <int>    <rvar[1d]>    <rvar[1d]>
-#> 1     1              1        0          3  0.73 ± 0.049  0.94 ± 0.017
-#> 2     1              2        0          2  0.54 ± 0.057  0.87 ± 0.031
-#> 3     1              3        0          1  0.34 ± 0.052  0.76 ± 0.044
-#> 4     1              4        1          1  0.21 ± 0.042  0.59 ± 0.053
-#> 5     1              5        1          2  0.11 ± 0.028  0.39 ± 0.054
+#>    .row joint_response response confidence           p_fa         p_hit
+#>   <int>          <int>    <int>      <int>     <rvar[1d]>    <rvar[1d]>
+#> 1     1              1        0          3  0.622 ± 0.055  0.87 ± 0.031
+#> 2     1              2        0          2  0.419 ± 0.055  0.75 ± 0.045
+#> 3     1              3        0          1  0.229 ± 0.043  0.61 ± 0.054
+#> 4     1              4        1          1  0.120 ± 0.029  0.40 ± 0.053
+#> 5     1              5        1          2  0.054 ± 0.016  0.22 ± 0.043
 ```
 
 Next, to get participant-level ROCs (averaging over items), we can use a dataset with one row per participant and only the participant-level random effects:
@@ -403,19 +453,20 @@ Next, to get participant-level ROCs (averaging over items), we can use a dataset
 roc1_rvars(m.categorical, distinct(d, participant), re_formula = ~ (1 | participant))
 #> # A tibble: 250 × 7
 #> # Groups:   .row, participant, joint_response, response, confidence [250]
-#>     .row participant joint_response response confidence          p_fa         p_hit
-#>    <int>       <int>          <int>    <int>      <int>    <rvar[1d]>    <rvar[1d]>
-#>  1     1           1              1        0          3  0.71 ± 0.086  0.90 ± 0.042
-#>  2     2           2              1        0          3  0.60 ± 0.097  0.84 ± 0.059
-#>  3     3           3              1        0          3  0.75 ± 0.079  0.95 ± 0.027
-#>  4     4           4              1        0          3  0.81 ± 0.071  0.97 ± 0.018
-#>  5     5           5              1        0          3  0.87 ± 0.056  0.98 ± 0.013
-#>  6     6           6              1        0          3  0.78 ± 0.076  0.95 ± 0.024
-#>  7     7           7              1        0          3  0.71 ± 0.084  0.91 ± 0.041
-#>  8     8           8              1        0          3  0.77 ± 0.087  0.97 ± 0.017
-#>  9     9           9              1        0          3  0.67 ± 0.089  0.89 ± 0.048
-#> 10    10          10              1        0          3  0.64 ± 0.095  0.92 ± 0.038
+#>     .row participant joint_response response confidence          p_fa
+#>    <int>       <int>          <int>    <int>      <int>    <rvar[1d]>
+#>  1     1           1              1        0          3  0.54 ± 0.100
+#>  2     2           2              1        0          3  0.66 ± 0.106
+#>  3     3           3              1        0          3  0.63 ± 0.095
+#>  4     4           4              1        0          3  0.63 ± 0.101
+#>  5     5           5              1        0          3  0.37 ± 0.097
+#>  6     6           6              1        0          3  0.49 ± 0.099
+#>  7     7           7              1        0          3  0.58 ± 0.103
+#>  8     8           8              1        0          3  0.63 ± 0.094
+#>  9     9           9              1        0          3  0.71 ± 0.083
+#> 10    10          10              1        0          3  0.48 ± 0.103
 #> # ℹ 240 more rows
+#> # ℹ 1 more variable: p_hit <rvar[1d]>
 ```
 
 
@@ -427,22 +478,22 @@ roc1_rvars(m.categorical, distinct(d, item), re_formula = ~ (1 | item))
 #> # Groups:   .row, item, joint_response, response, confidence [125]
 #>     .row  item joint_response response confidence          p_fa          p_hit
 #>    <int> <int>          <int>    <int>      <int>    <rvar[1d]>     <rvar[1d]>
-#>  1     1     1              1        0          3  0.89 ± 0.028  0.99 ± 0.0066
-#>  2     2     2              1        0          3  0.91 ± 0.024  1.00 ± 0.0034
-#>  3     3     3              1        0          3  0.82 ± 0.037  0.95 ± 0.0168
-#>  4     4     4              1        0          3  0.50 ± 0.055  0.80 ± 0.0434
-#>  5     5     5              1        0          3  0.63 ± 0.051  0.89 ± 0.0309
-#>  6     6     6              1        0          3  0.89 ± 0.028  0.97 ± 0.0116
-#>  7     7     7              1        0          3  0.60 ± 0.053  0.83 ± 0.0393
-#>  8     8     8              1        0          3  0.69 ± 0.049  0.95 ± 0.0183
-#>  9     9     9              1        0          3  0.87 ± 0.031  0.98 ± 0.0095
-#> 10    10    10              1        0          3  0.79 ± 0.040  0.93 ± 0.0218
+#>  1     1     1              1        0          3  0.68 ± 0.049  0.93 ± 0.0237
+#>  2     2     2              1        0          3  0.81 ± 0.037  0.95 ± 0.0172
+#>  3     3     3              1        0          3  0.84 ± 0.033  0.96 ± 0.0151
+#>  4     4     4              1        0          3  0.85 ± 0.032  0.98 ± 0.0093
+#>  5     5     5              1        0          3  0.77 ± 0.044  0.89 ± 0.0299
+#>  6     6     6              1        0          3  0.83 ± 0.036  0.92 ± 0.0231
+#>  7     7     7              1        0          3  0.81 ± 0.041  0.89 ± 0.0284
+#>  8     8     8              1        0          3  0.70 ± 0.047  0.92 ± 0.0246
+#>  9     9     9              1        0          3  0.70 ± 0.047  0.83 ± 0.0365
+#> 10    10    10              1        0          3  0.29 ± 0.048  0.41 ± 0.0585
 #> # ℹ 115 more rows
 ```
 
 
 ## Other benefits
-Aside from representing the data in a more convenient format, the trial-level model should be more useful for things like model comparison using the `loo` package, multivariate models, and mediation models. These features should mostly work out of the box but they are still under active development, so stay tuned!
+Aside from representing the data in a more convenient format, the trial-level model is more useful for things like model comparison using the `loo` package, multivariate models, and mediation models. For an example of model comparison, see `vignette("response-specific")`
 
 
 

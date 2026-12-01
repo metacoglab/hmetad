@@ -135,7 +135,7 @@ infer_confidence_levels <- function(
 
       stop(paste0(
         'Stimulus column "', .stimulus,
-        '" should only have values 0 or 1, but also has values: ', 
+        '" should only have values 0 or 1, but also has values: ',
         paste0(invalid_values, collapse = ", ")
       ))
     }

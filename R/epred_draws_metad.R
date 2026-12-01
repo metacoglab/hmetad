@@ -102,7 +102,7 @@ epred_draws_metad <- function(
   object, newdata, ..., .stimulus = "stimulus", .response = "response",
   .confidence = "confidence", .joint_response = "joint_response"
 ) {
-  if (!is_metad(object)) {          
+  if (!is_metad(object)) {
     stop("Model must use the `metad` family.")
   }
 
