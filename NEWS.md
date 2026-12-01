@@ -1,3 +1,9 @@
+# hmetad 0.3.0
+## New features
+ - Added response-specific meta-d' model using the argument `response_specific=TRUE` to `fit_metad`, `sim_metad`, and related functions
+
+
+
 # hmetad 0.2.1
 
 ## Bug fixes

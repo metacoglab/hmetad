@@ -115,6 +115,7 @@ reference:
     - normal_lcdf
     - normal_lccdf
     - metad_pmf
+    - rsmetad_pmf
     - cov_matrix
     - cor_matrix
     - rmatrixnorm
@@ -130,12 +131,14 @@ articles:
   - title: Package essentials
     navbar: ~
     contents:
+    - articles/stan_backends
     - history
     - parameterization
   - title: Additional features
     navbar: Additional features
     contents:
     - categorical
+    - response_specific
     - alternative_distributions
   - title: Further resources
     navbar: Further resources
