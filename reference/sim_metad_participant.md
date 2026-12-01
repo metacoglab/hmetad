@@ -27,7 +27,12 @@ sim_metad_participant(
   allow_negative_values = FALSE,
   summarize = FALSE,
   lcdf = normal_lcdf,
-  lccdf = normal_lccdf
+  lccdf = normal_lccdf,
+  mean_M_0 = 0,
+  sd_M_0 = 0.5,
+  mean_M_1 = 0,
+  sd_M_1 = 0.5,
+  response_specific = FALSE
 )
 ```
 
@@ -107,6 +112,18 @@ sim_metad_participant(
   The log complement cumulative distribution function of the underlying
   signal distribution. By default, uses a `normal(+/-dprime/2, 1)`
   distribution.
+
+- mean_M_0, mean_M_1, sd_M_0, sd_M_1:
+
+  Response-specific values of the mean and standard deviation of
+  metacognitive efficiency. Ignored if `response_specific=FALSE`
+  (default).
+
+- response_specific:
+
+  if `FALSE` (default), uses the same metacognitive efficiency for both
+  Type I responses. If `TRUE`, uses response-specific metacognitive
+  efficiencies for `"0"` and `"1"` responses.
 
 ## Value
 

@@ -274,18 +274,18 @@ m <- fit_metad(N ~ 1,
     #> 
     #> Regression Coefficients:
     #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    #> Intercept    -0.81      0.37    -1.62    -0.20 1.00     3631     2385
+    #> Intercept    -0.81      0.37    -1.64    -0.22 1.00     4430     2922
     #> 
     #> Further Distributional Parameters:
     #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    #> dprime              0.69      0.08     0.53     0.86 1.00     6672     3517
-    #> c                  -0.49      0.04    -0.57    -0.41 1.00     4155     3000
-    #> metac2zero1diff     0.21      0.02     0.16     0.26 1.00     6720     2726
-    #> metac2zero2diff     0.79      0.05     0.68     0.89 1.00     6138     3038
-    #> metac2zero3diff     1.34      0.19     1.00     1.75 1.00     5573     2602
-    #> metac2one1diff      0.47      0.03     0.41     0.54 1.00     4334     3111
-    #> metac2one2diff      0.99      0.05     0.90     1.08 1.00     6025     3504
-    #> metac2one3diff      1.29      0.11     1.09     1.50 1.00     7349     3113
+    #> dprime              0.70      0.08     0.53     0.86 1.00     5997     3652
+    #> c                  -0.49      0.04    -0.58    -0.41 1.00     4362     3401
+    #> metac2zero1diff     0.21      0.02     0.17     0.26 1.00     6484     2985
+    #> metac2zero2diff     0.79      0.06     0.68     0.90 1.00     5927     2635
+    #> metac2zero3diff     1.33      0.18     1.00     1.72 1.00     6522     3269
+    #> metac2one1diff      0.47      0.03     0.41     0.54 1.00     5506     3060
+    #> metac2one2diff      1.00      0.05     0.91     1.08 1.00     6061     3163
+    #> metac2one3diff      1.29      0.11     1.08     1.51 1.00     6708     3031
     #> 
     #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
     #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -365,16 +365,16 @@ draws.metad <- tibble(.row = 1) |>
     #> # Groups:   .row [1]
     #>     .row .chain .iteration .draw     M dprime      c meta_dprime meta_c
     #>    <int>  <int>      <int> <int> <dbl>  <dbl>  <dbl>       <dbl>  <dbl>
-    #>  1     1     NA         NA     1 0.397  0.590 -0.461       0.234 -0.461
-    #>  2     1     NA         NA     2 0.908  0.638 -0.431       0.579 -0.431
-    #>  3     1     NA         NA     3 0.292  0.781 -0.566       0.228 -0.566
-    #>  4     1     NA         NA     4 0.455  0.668 -0.413       0.304 -0.413
-    #>  5     1     NA         NA     5 0.520  0.685 -0.531       0.356 -0.531
-    #>  6     1     NA         NA     6 0.635  0.677 -0.537       0.430 -0.537
-    #>  7     1     NA         NA     7 0.287  0.742 -0.485       0.213 -0.485
-    #>  8     1     NA         NA     8 0.246  0.685 -0.596       0.168 -0.596
-    #>  9     1     NA         NA     9 0.231  0.821 -0.617       0.190 -0.617
-    #> 10     1     NA         NA    10 0.712  0.681 -0.467       0.485 -0.467
+    #>  1     1     NA         NA     1 0.645  0.795 -0.490       0.513 -0.490
+    #>  2     1     NA         NA     2 0.275  0.658 -0.537       0.181 -0.537
+    #>  3     1     NA         NA     3 0.220  0.696 -0.451       0.153 -0.451
+    #>  4     1     NA         NA     4 0.312  0.739 -0.524       0.231 -0.524
+    #>  5     1     NA         NA     5 0.402  0.737 -0.523       0.296 -0.523
+    #>  6     1     NA         NA     6 0.330  0.708 -0.479       0.234 -0.479
+    #>  7     1     NA         NA     7 0.338  0.730 -0.551       0.247 -0.551
+    #>  8     1     NA         NA     8 0.393  0.793 -0.494       0.311 -0.494
+    #>  9     1     NA         NA     9 0.476  0.636 -0.488       0.303 -0.488
+    #> 10     1     NA         NA    10 0.418  0.751 -0.454       0.314 -0.454
     #> # ℹ 3,990 more rows
     #> # ℹ 6 more variables: meta_c2_0_1 <dbl>, meta_c2_0_2 <dbl>, meta_c2_0_3 <dbl>,
     #> #   meta_c2_1_1 <dbl>, meta_c2_1_2 <dbl>, meta_c2_1_3 <dbl>
@@ -392,18 +392,18 @@ draws.metad <- tibble(.row = 1) |>
 
     #> # A tibble: 44,000 × 6
     #> # Groups:   .row, .variable [11]
-    #>     .row .chain .iteration .draw .variable     .value
-    #>    <int>  <int>      <int> <int> <chr>          <dbl>
-    #>  1     1     NA         NA     1 M            0.397  
-    #>  2     1     NA         NA     1 dprime       0.590  
-    #>  3     1     NA         NA     1 c           -0.461  
-    #>  4     1     NA         NA     1 meta_dprime  0.234  
-    #>  5     1     NA         NA     1 meta_c      -0.461  
-    #>  6     1     NA         NA     1 meta_c2_0_1 -0.709  
-    #>  7     1     NA         NA     1 meta_c2_0_2 -1.57   
-    #>  8     1     NA         NA     1 meta_c2_0_3 -2.97   
-    #>  9     1     NA         NA     1 meta_c2_1_1  0.00242
-    #> 10     1     NA         NA     1 meta_c2_1_2  1.03   
+    #>     .row .chain .iteration .draw .variable    .value
+    #>    <int>  <int>      <int> <int> <chr>         <dbl>
+    #>  1     1     NA         NA     1 M            0.645 
+    #>  2     1     NA         NA     1 meta_dprime  0.513 
+    #>  3     1     NA         NA     1 meta_c      -0.490 
+    #>  4     1     NA         NA     1 meta_c2_0_1 -0.703 
+    #>  5     1     NA         NA     1 meta_c2_0_2 -1.46  
+    #>  6     1     NA         NA     1 meta_c2_0_3 -3.16  
+    #>  7     1     NA         NA     1 meta_c2_1_1 -0.0345
+    #>  8     1     NA         NA     1 meta_c2_1_2  0.971 
+    #>  9     1     NA         NA     1 meta_c2_1_3  2.30  
+    #> 10     1     NA         NA     1 dprime       0.795 
     #> # ℹ 43,990 more rows
 
 Now that all of the posterior samples are stored in a single column
@@ -415,19 +415,19 @@ e.g. [`tidybayes::median_qi`](https://mjskay.github.io/ggdist/reference/point_i
 draws.metad |>
   median_qi()
 #> # A tibble: 11 × 8
-#>     .row .variable    .value  .lower  .upper .width .point .interval
-#>    <int> <chr>         <dbl>   <dbl>   <dbl>  <dbl> <chr>  <chr>    
-#>  1     1 c           -0.492  -0.574  -0.409    0.95 median qi       
-#>  2     1 dprime       0.693   0.533   0.861    0.95 median qi       
-#>  3     1 M            0.459   0.198   0.815    0.95 median qi       
-#>  4     1 meta_c      -0.492  -0.574  -0.409    0.95 median qi       
-#>  5     1 meta_c2_0_1 -0.703  -0.789  -0.616    0.95 median qi       
-#>  6     1 meta_c2_0_2 -1.49   -1.61   -1.37     0.95 median qi       
-#>  7     1 meta_c2_0_3 -2.82   -3.24   -2.49     0.95 median qi       
-#>  8     1 meta_c2_1_1 -0.0210 -0.0997  0.0582   0.95 median qi       
-#>  9     1 meta_c2_1_2  0.972   0.878   1.07     0.95 median qi       
-#> 10     1 meta_c2_1_3  2.26    2.06    2.48     0.95 median qi       
-#> 11     1 meta_dprime  0.318   0.138   0.529    0.95 median qi
+#>     .row .variable    .value .lower  .upper .width .point .interval
+#>    <int> <chr>         <dbl>  <dbl>   <dbl>  <dbl> <chr>  <chr>    
+#>  1     1 c           -0.492  -0.577 -0.412    0.95 median qi       
+#>  2     1 dprime       0.696   0.534  0.860    0.95 median qi       
+#>  3     1 M            0.465   0.195  0.806    0.95 median qi       
+#>  4     1 meta_c      -0.492  -0.577 -0.412    0.95 median qi       
+#>  5     1 meta_c2_0_1 -0.703  -0.793 -0.618    0.95 median qi       
+#>  6     1 meta_c2_0_2 -1.49   -1.61  -1.37     0.95 median qi       
+#>  7     1 meta_c2_0_3 -2.81   -3.21  -2.47     0.95 median qi       
+#>  8     1 meta_c2_1_1 -0.0204 -0.101  0.0551   0.95 median qi       
+#>  9     1 meta_c2_1_2  0.973   0.883  1.06     0.95 median qi       
+#> 10     1 meta_c2_1_3  2.26    2.06   2.48     0.95 median qi       
+#> 11     1 meta_dprime  0.324   0.136  0.530    0.95 median qi
 ```
 
 ### Posterior predictions
@@ -503,16 +503,16 @@ draws.epred <- epred_draws_metad(m, newdata = tibble(.row = 1))
     #> # Groups:   .row, stimulus, joint_response, response, confidence [16]
     #>     .row stimulus joint_response response confidence  .epred .chain .iteration
     #>    <int>    <int>          <int>    <int>      <int>   <dbl>  <int>      <int>
-    #>  1     1        0              1        0          4 0.00257     NA         NA
-    #>  2     1        0              1        0          4 0.00513     NA         NA
-    #>  3     1        0              1        0          4 0.00730     NA         NA
-    #>  4     1        0              1        0          4 0.00417     NA         NA
-    #>  5     1        0              1        0          4 0.00441     NA         NA
-    #>  6     1        0              1        0          4 0.00480     NA         NA
-    #>  7     1        0              1        0          4 0.00464     NA         NA
-    #>  8     1        0              1        0          4 0.00280     NA         NA
-    #>  9     1        0              1        0          4 0.00527     NA         NA
-    #> 10     1        0              1        0          4 0.00742     NA         NA
+    #>  1     1        0              1        0          4 0.00211     NA         NA
+    #>  2     1        0              1        0          4 0.0107      NA         NA
+    #>  3     1        0              1        0          4 0.00647     NA         NA
+    #>  4     1        0              1        0          4 0.00434     NA         NA
+    #>  5     1        0              1        0          4 0.00502     NA         NA
+    #>  6     1        0              1        0          4 0.00310     NA         NA
+    #>  7     1        0              1        0          4 0.00223     NA         NA
+    #>  8     1        0              1        0          4 0.00905     NA         NA
+    #>  9     1        0              1        0          4 0.00207     NA         NA
+    #> 10     1        0              1        0          4 0.0133      NA         NA
     #> # ℹ 63,990 more rows
     #> # ℹ 1 more variable: .draw <int>
 
@@ -550,9 +550,9 @@ tibble(.row = 1) |>
 #> # A tibble: 4 × 10
 #>    .row stimulus response .epred .lower .upper .width .point .interval
 #>   <int>    <int>    <int>  <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>    
-#> 1     1        0        0   2.06   1.98   2.14   0.95 median qi       
-#> 2     1        0        1   1.92   1.84   2.00   0.95 median qi       
-#> 3     1        1        0   1.95   1.86   2.04   0.95 median qi       
+#> 1     1        0        0   2.06   1.98   2.13   0.95 median qi       
+#> 2     1        0        1   1.92   1.85   2.00   0.95 median qi       
+#> 3     1        1        0   1.95   1.87   2.04   0.95 median qi       
 #> 4     1        1        1   2.08   2.01   2.15   0.95 median qi       
 #> # ℹ 1 more variable: mean_confidence <dbl>
 ```
@@ -619,7 +619,8 @@ confounded by type 1 response characteristics (i.e., d' and c) and by
 metacognitive sensitivity (i.e., \textrm{meta-}d', [Sherman et al.,
 2018](#ref-sherman2018)). Instead, we recommend a new measure of
 metacognitive bias, \textrm{meta-}\Delta, which is the distance between
-the average of the confidence criteria and \textrm{meta-}c.
+the average of the confidence criteria and \textrm{meta-}c ([O’Neill et
+al., 2026](#ref-oneill2026)).
 
 \textrm{meta-}\Delta can be interpreted as lying between two extremes:
 when \textrm{meta-}\Delta = 0, the observer only uses the highest
@@ -637,7 +638,7 @@ tibble(.row = 1) |>
 #> # A tibble: 2 × 8
 #>    .row response metacognitive_bias .lower .upper .width .point .interval
 #>   <int>    <int>              <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>    
-#> 1     1        0               1.18   1.04   1.33   0.95 median qi       
+#> 1     1        0               1.17   1.05   1.32   0.95 median qi       
 #> 2     1        1               1.56   1.46   1.67   0.95 median qi
 ```
 
@@ -656,16 +657,16 @@ draws.roc1 <- tibble(.row = 1) |>
     #> # Groups:   .row, joint_response, response, confidence [7]
     #>     .row joint_response response confidence .chain .iteration .draw  p_fa p_hit
     #>    <int>          <int>    <int>      <int>  <int>      <int> <int> <dbl> <dbl>
-    #>  1     1              1        0          4     NA         NA     1 0.997 0.999
-    #>  2     1              1        0          4     NA         NA     2 0.995 0.999
-    #>  3     1              1        0          4     NA         NA     3 0.993 0.998
+    #>  1     1              1        0          4     NA         NA     1 0.998 1.000
+    #>  2     1              1        0          4     NA         NA     2 0.989 0.996
+    #>  3     1              1        0          4     NA         NA     3 0.994 0.998
     #>  4     1              1        0          4     NA         NA     4 0.996 0.999
-    #>  5     1              1        0          4     NA         NA     5 0.996 0.999
-    #>  6     1              1        0          4     NA         NA     6 0.995 0.999
-    #>  7     1              1        0          4     NA         NA     7 0.995 0.999
-    #>  8     1              1        0          4     NA         NA     8 0.997 0.999
-    #>  9     1              1        0          4     NA         NA     9 0.995 0.999
-    #> 10     1              1        0          4     NA         NA    10 0.993 0.999
+    #>  5     1              1        0          4     NA         NA     5 0.995 0.999
+    #>  6     1              1        0          4     NA         NA     6 0.997 0.999
+    #>  7     1              1        0          4     NA         NA     7 0.998 0.999
+    #>  8     1              1        0          4     NA         NA     8 0.991 0.998
+    #>  9     1              1        0          4     NA         NA     9 0.998 0.999
+    #> 10     1              1        0          4     NA         NA    10 0.987 0.997
     #> # ℹ 27,990 more rows
 
 Again, we have a tidy tibble with columns `.chain`, `.iteration`, and
@@ -717,7 +718,7 @@ tibble(.row = 1) |>
 #> # A tibble: 1 × 8
 #>    .row auroc1 .lower .upper .width .point .interval .true
 #>   <int>  <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>     <dbl>
-#> 1     1  0.648  0.616  0.680   0.95 median qi        0.649
+#> 1     1  0.648  0.617  0.679   0.95 median qi        0.649
 ```
 
 ### Type 2 ROC
@@ -735,16 +736,16 @@ draws.roc2 <- tibble(.row = 1) |>
     #> # Groups:   .row, response, confidence [6]
     #>     .row response confidence .chain .iteration .draw  p_hit2   p_fa2
     #>    <int>    <int>      <int>  <int>      <int> <int>   <dbl>   <dbl>
-    #>  1     1        0          3     NA         NA     1 0.00592 0.00359
-    #>  2     1        0          3     NA         NA     2 0.0113  0.00340
-    #>  3     1        0          3     NA         NA     3 0.0170  0.0113 
-    #>  4     1        0          3     NA         NA     4 0.00890 0.00476
-    #>  5     1        0          3     NA         NA     5 0.0104  0.00512
-    #>  6     1        0          3     NA         NA     6 0.0114  0.00488
-    #>  7     1        0          3     NA         NA     7 0.0102  0.00672
-    #>  8     1        0          3     NA         NA     8 0.00700 0.00498
-    #>  9     1        0          3     NA         NA     9 0.0126  0.00888
-    #> 10     1        0          3     NA         NA    10 0.0165  0.00657
+    #>  1     1        0          3     NA         NA     1 0.00456 0.00141
+    #>  2     1        0          3     NA         NA     2 0.0256  0.0190 
+    #>  3     1        0          3     NA         NA     3 0.0141  0.0106 
+    #>  4     1        0          3     NA         NA     4 0.00989 0.00629
+    #>  5     1        0          3     NA         NA     5 0.0114  0.00645
+    #>  6     1        0          3     NA         NA     6 0.00689 0.00423
+    #>  7     1        0          3     NA         NA     7 0.00523 0.00308
+    #>  8     1        0          3     NA         NA     8 0.0196  0.0113 
+    #>  9     1        0          3     NA         NA     9 0.00479 0.00245
+    #> 10     1        0          3     NA         NA    10 0.0284  0.0168 
     #> # ℹ 23,990 more rows
 
 This tibble looks the same as for `roc1_draws`, except now there are
@@ -796,7 +797,7 @@ tibble(.row = 1) |>
 #>    .row response auroc2 .lower .upper .width .point .interval .true
 #>   <int>    <int>  <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>     <dbl>
 #> 1     1        0  0.537  0.516  0.561   0.95 median qi        0.567
-#> 2     1        1  0.553  0.523  0.587   0.95 median qi        0.545
+#> 2     1        1  0.554  0.523  0.588   0.95 median qi        0.545
 ```
 
 ## References
@@ -804,11 +805,17 @@ tibble(.row = 1) |>
 Maniscalco, B., & Lau, H. (2012). A signal detection theoretic approach
 for estimating metacognitive sensitivity from confidence ratings.
 *Consciousness and Cognition*, *21*(1), 422–430.
+<https://doi.org/10.1016/j.concog.2011.09.021>
+
+O’Neill, K., Zhan, T., & Fleming, S. M. (2026). A measure of
+metacognitive bias you can be confident in. *Proceedings of the Annual
+Meeting of the Cognitive Science Society*, *48*.
+<https://escholarship.org/uc/item/40m9h05x>
 
 Schad, D. J., Betancourt, M., & Vasishth, S. (2021). Toward a principled
 bayesian workflow in cognitive science. *Psychological Methods*,
-*26*(1), 103.
+*26*(1), 103–126. <https://doi.org/10.1037/met0000275>
 
 Sherman, M. T., Seth, A. K., & Barrett, A. B. (2018). Quantifying
-metacognitive thresholds using signal-detection theory. *BioRxiv*,
-361543.
+metacognitive thresholds using signal-detection theory. *bioRxiv*.
+<https://doi.org/10.1101/361543>

@@ -63,7 +63,9 @@ following columns:
 
 - `M`, `dprime`, `c`, `meta_dprime`, `meta_c`, `meta_c2_0_<k>`,
   `meta_c2_1_<k>`: if `pivot_longer=FALSE`, posterior samples of all
-  meta-d' model parameters
+  meta-d' model parameters. If `response_specific=TRUE`, uses `M_0`,
+  `M_1`, `meta_dprime_0`, `meta_dprime_1`, `meta_c_0`, `meta_c_1`
+  instead of `M`, `meta_dprime`, and `meta_c`.
 
 ## See also
 
@@ -81,18 +83,18 @@ newdata <- tidyr::tibble(.row = 1)
 linpred_draws_metad(example_model(), newdata)
 #> # A tibble: 1,000 × 15
 #> # Groups:   .row [1]
-#>     .row .chain .iteration .draw     M dprime        c meta_dprime   meta_c
-#>    <int>  <int>      <int> <int> <dbl>  <dbl>    <dbl>       <dbl>    <dbl>
-#>  1     1     NA         NA     1 1.07   0.977  0.0754        1.05   0.0754 
-#>  2     1     NA         NA     2 0.923  1.02  -0.0103        0.938 -0.0103 
-#>  3     1     NA         NA     3 1.07   0.953  0.0707        1.02   0.0707 
-#>  4     1     NA         NA     4 1.33   0.972  0.0192        1.29   0.0192 
-#>  5     1     NA         NA     5 1.19   0.894  0.0137        1.06   0.0137 
-#>  6     1     NA         NA     6 1.01   1.04   0.0365        1.05   0.0365 
-#>  7     1     NA         NA     7 1.20   0.959 -0.00256       1.15  -0.00256
-#>  8     1     NA         NA     8 1.03   1.02   0.0226        1.05   0.0226 
-#>  9     1     NA         NA     9 1.15   1.06   0.0646        1.21   0.0646 
-#> 10     1     NA         NA    10 0.974  1.01   0.0836        0.984  0.0836 
+#>     .row .chain .iteration .draw     M dprime         c meta_dprime    meta_c
+#>    <int>  <int>      <int> <int> <dbl>  <dbl>     <dbl>       <dbl>     <dbl>
+#>  1     1     NA         NA     1 1.21   0.889 -0.0127         1.08  -0.0127  
+#>  2     1     NA         NA     2 0.921  1.08   0.0822         0.998  0.0822  
+#>  3     1     NA         NA     3 1.15   1.14   0.0448         1.31   0.0448  
+#>  4     1     NA         NA     4 1.39   0.780  0.0374         1.08   0.0374  
+#>  5     1     NA         NA     5 1.07   1.07   0.000171       1.14   0.000171
+#>  6     1     NA         NA     6 1.01   1.04  -0.0394         1.05  -0.0394  
+#>  7     1     NA         NA     7 0.928  1.03  -0.0487         0.951 -0.0487  
+#>  8     1     NA         NA     8 1.05   1.09  -0.0515         1.14  -0.0515  
+#>  9     1     NA         NA     9 0.979  1.08  -0.0271         1.05  -0.0271  
+#> 10     1     NA         NA    10 1.03   0.975  0.00744        1.01   0.00744 
 #> # ℹ 990 more rows
 #> # ℹ 6 more variables: meta_c2_0_1 <dbl>, meta_c2_0_2 <dbl>, meta_c2_0_3 <dbl>,
 #> #   meta_c2_1_1 <dbl>, meta_c2_1_2 <dbl>, meta_c2_1_3 <dbl>
@@ -104,16 +106,16 @@ linpred_draws_metad(example_model(), newdata, pivot_longer = TRUE)
 #> # Groups:   .row, .variable [11]
 #>     .row .chain .iteration .draw .variable    .value
 #>    <int>  <int>      <int> <int> <chr>         <dbl>
-#>  1     1     NA         NA     1 M            1.07  
-#>  2     1     NA         NA     1 dprime       0.977 
-#>  3     1     NA         NA     1 c            0.0754
-#>  4     1     NA         NA     1 meta_dprime  1.05  
-#>  5     1     NA         NA     1 meta_c       0.0754
-#>  6     1     NA         NA     1 meta_c2_0_1 -0.429 
-#>  7     1     NA         NA     1 meta_c2_0_2 -0.967 
-#>  8     1     NA         NA     1 meta_c2_0_3 -1.65  
-#>  9     1     NA         NA     1 meta_c2_1_1  0.561 
-#> 10     1     NA         NA     1 meta_c2_1_2  1.06  
+#>  1     1     NA         NA     1 M            1.21  
+#>  2     1     NA         NA     1 meta_dprime  1.08  
+#>  3     1     NA         NA     1 meta_c      -0.0127
+#>  4     1     NA         NA     1 meta_c2_0_1 -0.396 
+#>  5     1     NA         NA     1 meta_c2_0_2 -0.962 
+#>  6     1     NA         NA     1 meta_c2_0_3 -1.63  
+#>  7     1     NA         NA     1 meta_c2_1_1  0.475 
+#>  8     1     NA         NA     1 meta_c2_1_2  1.02  
+#>  9     1     NA         NA     1 meta_c2_1_3  1.60  
+#> 10     1     NA         NA     1 dprime       0.889 
 #> # ℹ 10,990 more rows
 
 # obtain model parameters (wide format, posterior::rvar)
@@ -123,7 +125,7 @@ linpred_rvars_metad(example_model(), newdata)
 #> # Groups:   .row [1]
 #>    .row           M     dprime              c meta_dprime         meta_c
 #>   <dbl>  <rvar[1d]> <rvar[1d]>     <rvar[1d]>  <rvar[1d]>     <rvar[1d]>
-#> 1     1  1.1 ± 0.15  1 ± 0.083  0.025 ± 0.042  1.1 ± 0.12  0.025 ± 0.042
+#> 1     1  1.1 ± 0.15  1 ± 0.086  0.023 ± 0.043  1.1 ± 0.11  0.023 ± 0.043
 #> # ℹ 6 more variables: meta_c2_0_1 <rvar[1d]>, meta_c2_0_2 <rvar[1d]>,
 #> #   meta_c2_0_3 <rvar[1d]>, meta_c2_1_1 <rvar[1d]>, meta_c2_1_2 <rvar[1d]>,
 #> #   meta_c2_1_3 <rvar[1d]>
@@ -135,16 +137,16 @@ linpred_rvars_metad(example_model(), newdata, pivot_longer = TRUE)
 #> # Groups:   .row, .variable [11]
 #>     .row .variable            .value
 #>    <dbl> <chr>            <rvar[1d]>
-#>  1     1 M             1.094 ± 0.149
-#>  2     1 dprime        1.025 ± 0.083
-#>  3     1 c             0.025 ± 0.042
-#>  4     1 meta_dprime   1.114 ± 0.121
-#>  5     1 meta_c        0.025 ± 0.042
-#>  6     1 meta_c2_0_1  -0.453 ± 0.043
-#>  7     1 meta_c2_0_2  -0.967 ± 0.050
-#>  8     1 meta_c2_0_3  -1.601 ± 0.065
-#>  9     1 meta_c2_1_1   0.504 ± 0.041
-#> 10     1 meta_c2_1_2   1.042 ± 0.048
-#> 11     1 meta_c2_1_3   1.585 ± 0.062
+#>  1     1 M             1.100 ± 0.147
+#>  2     1 meta_dprime   1.117 ± 0.114
+#>  3     1 meta_c        0.023 ± 0.043
+#>  4     1 meta_c2_0_1  -0.455 ± 0.044
+#>  5     1 meta_c2_0_2  -0.970 ± 0.050
+#>  6     1 meta_c2_0_3  -1.603 ± 0.065
+#>  7     1 meta_c2_1_1   0.504 ± 0.043
+#>  8     1 meta_c2_1_2   1.042 ± 0.051
+#>  9     1 meta_c2_1_3   1.587 ± 0.064
+#> 10     1 dprime        1.023 ± 0.086
+#> 11     1 c             0.023 ± 0.043
 # }
 ```

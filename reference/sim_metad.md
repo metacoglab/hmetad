@@ -18,7 +18,10 @@ sim_metad(
   metac_absolute = TRUE,
   summarize = FALSE,
   lcdf = normal_lcdf,
-  lccdf = normal_lccdf
+  lccdf = normal_lccdf,
+  M_0 = 1,
+  M_1 = 1,
+  response_specific = FALSE
 )
 ```
 
@@ -45,6 +48,9 @@ sim_metad(
   indicate metacognitive inefficiency,
   1`indicates optimal metacognitive sensitivity, and values greater than`1\`
   indicate metacognitive hyper-efficiency.
+
+  If `response_specific=FALSE`, this argument is ignored in favor of
+  `M_0` and `M_1` for `"0"` and `"1"` responses, respectively.
 
 - c2_0_diff, c2_1_diff:
 
@@ -73,6 +79,18 @@ sim_metad(
   The log (complement) cumulative distribution function of the
   underlying signal distribution. By default, uses a
   `normal(+/-dprime/2, 1)` distribution.
+
+- M_0, M_1:
+
+  response-specific values of metacognitive efficiency. Ignored if
+  `response_specific=FALSE` (default).
+
+- response_specific:
+
+  if `FALSE` (default), uses the same metacognitive efficiency (`M`) for
+  both Type I responses. If `TRUE`, uses `M_0` and `M_1` as
+  response-specific metacognitive efficiencies for `"0"` and `"1"`
+  responses, respectively.
 
 ## Value
 

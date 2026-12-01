@@ -94,16 +94,16 @@ metacognitive_bias_draws(example_model(), newdata)
 #> # Groups:   .row, response [2]
 #>     .row response .chain .iteration .draw metacognitive_bias
 #>    <int>    <int>  <int>      <int> <int>              <dbl>
-#>  1     1        0     NA         NA     1              1.09 
-#>  2     1        0     NA         NA     2              0.983
-#>  3     1        0     NA         NA     3              1.05 
-#>  4     1        0     NA         NA     4              1.05 
-#>  5     1        0     NA         NA     5              1.04 
-#>  6     1        0     NA         NA     6              1.03 
-#>  7     1        0     NA         NA     7              1.02 
-#>  8     1        0     NA         NA     8              1.05 
-#>  9     1        0     NA         NA     9              1.06 
-#> 10     1        0     NA         NA    10              1.07 
+#>  1     1        0     NA         NA     1              0.983
+#>  2     1        0     NA         NA     2              1.05 
+#>  3     1        0     NA         NA     3              1.11 
+#>  4     1        0     NA         NA     4              0.949
+#>  5     1        0     NA         NA     5              1.07 
+#>  6     1        0     NA         NA     6              1.05 
+#>  7     1        0     NA         NA     7              1.03 
+#>  8     1        0     NA         NA     8              1.04 
+#>  9     1        0     NA         NA     9              1.03 
+#> 10     1        0     NA         NA    10              1.10 
 #> # ℹ 1,990 more rows
 
 # use `posterior::rvar` for increased efficiency
@@ -113,8 +113,8 @@ metacognitive_bias_rvars(example_model(), newdata)
 #> # Groups:   .row, response [2]
 #>    .row response metacognitive_bias
 #>   <dbl>    <int>         <rvar[1d]>
-#> 1     1        0          1 ± 0.044
-#> 2     1        1          1 ± 0.043
+#> 1     1        0          1 ± 0.045
+#> 2     1        1          1 ± 0.045
 
 # average over the two type 1 responses
 metacognitive_bias_rvars(example_model(), newdata, by_response = FALSE)
@@ -122,6 +122,6 @@ metacognitive_bias_rvars(example_model(), newdata, by_response = FALSE)
 #> # Groups:   .row [1]
 #>    .row metacognitive_bias
 #>   <dbl>         <rvar[1d]>
-#> 1     1          1 ± 0.028
+#> 1     1          1 ± 0.029
 # }
 ```

@@ -10,7 +10,8 @@ metad(
   distribution = "normal",
   metac_absolute = TRUE,
   categorical = FALSE,
-  allow_negative_values = FALSE
+  allow_negative_values = FALSE,
+  response_specific = FALSE
 )
 ```
 
@@ -41,6 +42,12 @@ metad(
   If `FALSE` (default), M-ratio is modeled on the logarithmic scale to
   prevent negative values. If `TRUE`, M-ratio is modeled on the identity
   scale which allows for `M <= 0`.
+
+- response_specific:
+
+  If `FALSE` (default), use a shared M-ratio for both type 1 responses.
+  If `TRUE`, the main parameter is the M-ratio for `"1"` responses, and
+  an additional parameter `Mzero` is used for the `"0"` responses.
 
 ## Value
 

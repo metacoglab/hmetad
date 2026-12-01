@@ -6,6 +6,8 @@
 <url><loc>https://metacoglab.github.io/hmetad/articles/hmetad.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/articles/index.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/articles/parameterization.html</loc></url>
+<url><loc>https://metacoglab.github.io/hmetad/articles/response_specific.html</loc></url>
+<url><loc>https://metacoglab.github.io/hmetad/articles/stan_backends.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/authors.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/index.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/news/index.html</loc></url>
@@ -38,6 +40,7 @@
 <url><loc>https://metacoglab.github.io/hmetad/reference/roc1_draws.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/reference/roc2.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/reference/roc2_draws.html</loc></url>
+<url><loc>https://metacoglab.github.io/hmetad/reference/rsmetad_pmf.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/reference/signed.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/reference/sim_metad.html</loc></url>
 <url><loc>https://metacoglab.github.io/hmetad/reference/sim_metad_condition.html</loc></url>

@@ -254,13 +254,15 @@ parameterization, the confidence criteria can be computed as follows:
 
 Fleming, S. M. (2017). HMeta-d: Hierarchical bayesian estimation of
 metacognitive efficiency from confidence ratings. *Neuroscience of
-Consciousness*, *2017*(1), nix007.
+Consciousness*, *2017*(1). <https://doi.org/10.1093/nc/nix007>
 
 Maniscalco, B., & Lau, H. (2012). A signal detection theoretic approach
 for estimating metacognitive sensitivity from confidence ratings.
 *Consciousness and Cognition*, *21*(1), 422–430.
+<https://doi.org/10.1016/j.concog.2011.09.021>
 
 Maniscalco, B., & Lau, H. (2014). Signal detection theory analysis of
 type 1 and type 2 data: Meta-d′, response-specific meta-d′, and the
 unequal variance SDT model. In *The cognitive neuroscience of
-metacognition* (pp. 25–66). Springer.
+metacognition* (pp. 25–66). Springer Berlin Heidelberg.
+<https://doi.org/10.1007/978-3-642-45190-4_3>

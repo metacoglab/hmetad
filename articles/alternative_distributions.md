@@ -145,18 +145,18 @@ m <- fit_metad(N ~ 1,
     #> 
     #> Regression Coefficients:
     #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    #> Intercept    -0.78      0.07    -0.92    -0.64 1.00     3585     2991
+    #> Intercept    -0.78      0.07    -0.93    -0.64 1.00     3275     2733
     #> 
     #> Further Distributional Parameters:
     #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    #> dprime              1.52      0.03     1.47     1.58 1.00     5784     3300
-    #> c                   0.10      0.01     0.07     0.13 1.00     4121     3389
-    #> metac2zero1diff     0.23      0.01     0.22     0.25 1.00     5184     2981
-    #> metac2zero2diff     0.49      0.01     0.46     0.51 1.00     4903     3318
-    #> metac2zero3diff     0.25      0.01     0.23     0.27 1.00     6557     2878
-    #> metac2one1diff      0.10      0.01     0.09     0.11 1.00     5809     3156
-    #> metac2one2diff      0.49      0.01     0.46     0.51 1.00     3960     2911
-    #> metac2one3diff      0.25      0.01     0.23     0.27 1.00     5084     2946
+    #> dprime              1.52      0.03     1.46     1.58 1.00     4632     3001
+    #> c                   0.10      0.01     0.07     0.13 1.00     3706     3111
+    #> metac2zero1diff     0.23      0.01     0.21     0.25 1.00     5203     3390
+    #> metac2zero2diff     0.49      0.01     0.46     0.51 1.00     4845     2915
+    #> metac2zero3diff     0.25      0.01     0.23     0.27 1.00     5063     2809
+    #> metac2one1diff      0.10      0.01     0.09     0.11 1.00     4682     3194
+    #> metac2one2diff      0.49      0.01     0.46     0.51 1.00     4168     3550
+    #> metac2one3diff      0.25      0.01     0.23     0.27 1.00     4810     2902
     #> 
     #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
     #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -236,3 +236,4 @@ roc2_draws(m, tibble(.row = 1), bounds = TRUE) |>
 Meyer-Grant, C. G., Kellen, D., Harding, S. M., & Singmann, H. (2026).
 Extreme-value signal detection theory for recognition memory: The
 parametric road not taken. *Psychological Review*.
+<https://doi.org/10.1037/rev0000615>

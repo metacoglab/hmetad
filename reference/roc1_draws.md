@@ -113,32 +113,32 @@ roc1_draws(example_model(), newdata)
 #> # Groups:   .row, joint_response, response, confidence [7]
 #>     .row joint_response response confidence .chain .iteration .draw  p_fa p_hit
 #>    <int>          <int>    <int>      <int>  <int>      <int> <int> <dbl> <dbl>
-#>  1     1              1        0          4     NA         NA     1 0.871 0.984
-#>  2     1              1        0          4     NA         NA     2 0.855 0.979
-#>  3     1              1        0          4     NA         NA     3 0.866 0.982
-#>  4     1              1        0          4     NA         NA     4 0.860 0.988
-#>  5     1              1        0          4     NA         NA     5 0.869 0.983
-#>  6     1              1        0          4     NA         NA     6 0.847 0.981
-#>  7     1              1        0          4     NA         NA     7 0.865 0.985
-#>  8     1              1        0          4     NA         NA     8 0.868 0.984
-#>  9     1              1        0          4     NA         NA     9 0.840 0.984
-#> 10     1              1        0          4     NA         NA    10 0.860 0.981
+#>  1     1              1        0          4     NA         NA     1 0.869 0.983
+#>  2     1              1        0          4     NA         NA     2 0.851 0.981
+#>  3     1              1        0          4     NA         NA     3 0.854 0.989
+#>  4     1              1        0          4     NA         NA     4 0.842 0.975
+#>  5     1              1        0          4     NA         NA     5 0.867 0.987
+#>  6     1              1        0          4     NA         NA     6 0.876 0.986
+#>  7     1              1        0          4     NA         NA     7 0.893 0.987
+#>  8     1              1        0          4     NA         NA     8 0.873 0.988
+#>  9     1              1        0          4     NA         NA     9 0.870 0.986
+#> 10     1              1        0          4     NA         NA    10 0.878 0.985
 #> # ℹ 6,990 more rows
 add_roc1_draws(newdata, example_model())
 #> # A tibble: 7,000 × 9
 #> # Groups:   .row, joint_response, response, confidence [7]
 #>     .row joint_response response confidence .chain .iteration .draw  p_fa p_hit
 #>    <int>          <int>    <int>      <int>  <int>      <int> <int> <dbl> <dbl>
-#>  1     1              1        0          4     NA         NA     1 0.871 0.984
-#>  2     1              1        0          4     NA         NA     2 0.855 0.979
-#>  3     1              1        0          4     NA         NA     3 0.866 0.982
-#>  4     1              1        0          4     NA         NA     4 0.860 0.988
-#>  5     1              1        0          4     NA         NA     5 0.869 0.983
-#>  6     1              1        0          4     NA         NA     6 0.847 0.981
-#>  7     1              1        0          4     NA         NA     7 0.865 0.985
-#>  8     1              1        0          4     NA         NA     8 0.868 0.984
-#>  9     1              1        0          4     NA         NA     9 0.840 0.984
-#> 10     1              1        0          4     NA         NA    10 0.860 0.981
+#>  1     1              1        0          4     NA         NA     1 0.869 0.983
+#>  2     1              1        0          4     NA         NA     2 0.851 0.981
+#>  3     1              1        0          4     NA         NA     3 0.854 0.989
+#>  4     1              1        0          4     NA         NA     4 0.842 0.975
+#>  5     1              1        0          4     NA         NA     5 0.867 0.987
+#>  6     1              1        0          4     NA         NA     6 0.876 0.986
+#>  7     1              1        0          4     NA         NA     7 0.893 0.987
+#>  8     1              1        0          4     NA         NA     8 0.873 0.988
+#>  9     1              1        0          4     NA         NA     9 0.870 0.986
+#> 10     1              1        0          4     NA         NA    10 0.878 0.985
 #> # ℹ 6,990 more rows
 
 # use posterior::rvar for additional efficiency
@@ -148,13 +148,13 @@ roc1_rvars(example_model(), newdata)
 #> # Groups:   .row, joint_response, response, confidence [7]
 #>    .row joint_response response confidence            p_fa          p_hit
 #>   <int>          <int>    <int>      <int>      <rvar[1d]>     <rvar[1d]>
-#> 1     1              1        0          4  0.854 ± 0.0152  0.98 ± 0.0035
-#> 2     1              2        0          3  0.666 ± 0.0200  0.93 ± 0.0086
-#> 3     1              3        0          2  0.470 ± 0.0207  0.84 ± 0.0143
-#> 4     1              4        0          1  0.296 ± 0.0209  0.69 ± 0.0204
-#> 5     1              5        1          1  0.152 ± 0.0133  0.51 ± 0.0202
-#> 6     1              6        1          2  0.058 ± 0.0077  0.31 ± 0.0187
-#> 7     1              7        1          3  0.017 ± 0.0035  0.15 ± 0.0147
+#> 1     1              1        0          4  0.855 ± 0.0149  0.98 ± 0.0034
+#> 2     1              2        0          3  0.667 ± 0.0196  0.93 ± 0.0087
+#> 3     1              3        0          2  0.471 ± 0.0216  0.84 ± 0.0141
+#> 4     1              4        0          1  0.297 ± 0.0216  0.69 ± 0.0208
+#> 5     1              5        1          1  0.153 ± 0.0138  0.51 ± 0.0204
+#> 6     1              6        1          2  0.058 ± 0.0078  0.31 ± 0.0199
+#> 7     1              7        1          3  0.017 ± 0.0035  0.15 ± 0.0153
 
 # include the ROC bounds
 # equivalent to `add_roc1_draws(newdata, example_model(), bounds = TRUE)`

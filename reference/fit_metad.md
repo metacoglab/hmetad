@@ -22,7 +22,8 @@ fit_metad(
   allow_negative_values = FALSE,
   stanvars = NULL,
   categorical = FALSE,
-  logit = TRUE
+  logit = TRUE,
+  response_specific = FALSE
 )
 ```
 
@@ -121,6 +122,12 @@ fit_metad(
   should provide more stable numerical computations, but the standard
   parameterization might be preferable in some settings.
 
+- response_specific:
+
+  If `FALSE` (default), use a shared M-ratio for both type 1 responses.
+  If `TRUE`, the main parameter is the M-ratio for `"1"` responses, and
+  an additional parameter `Mzero` is used for the `"0"` responses.
+
 ## Value
 
 A `brmsfit` object containing the fitted model
@@ -180,18 +187,18 @@ fit_metad(N ~ 1, sim_metad())
 #> Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.106 seconds (Warm-up)
-#> Chain 1:                0.209 seconds (Sampling)
-#> Chain 1:                0.315 seconds (Total)
+#> Chain 1:  Elapsed Time: 0.148 seconds (Warm-up)
+#> Chain 1:                0.135 seconds (Sampling)
+#> Chain 1:                0.283 seconds (Total)
 #> Chain 1: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
 #> Chain 2: Rejecting initial value:
 #> Chain 2:   Error evaluating the log probability at the initial value.
-#> Chain 2: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[8] is -inf, but must be finite! (in 'anon_model', line 43, column 2 to line 46, column 66) (in 'anon_model', line 81, column 6 to column 185)
+#> Chain 2: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[8] is -inf, but must be finite! (in 'anon_model', line 44, column 2 to line 49, column 87) (in 'anon_model', line 84, column 6 to column 185)
 #> Chain 2: 
-#> Chain 2: Gradient evaluation took 1.6e-05 seconds
-#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.16 seconds.
+#> Chain 2: Gradient evaluation took 1.4e-05 seconds
+#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.14 seconds.
 #> Chain 2: Adjust your expectations accordingly!
 #> Chain 2: 
 #> Chain 2: 
@@ -208,15 +215,15 @@ fit_metad(N ~ 1, sim_metad())
 #> Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 0.236 seconds (Warm-up)
-#> Chain 2:                0.118 seconds (Sampling)
-#> Chain 2:                0.354 seconds (Total)
+#> Chain 2:  Elapsed Time: 0.173 seconds (Warm-up)
+#> Chain 2:                0.456 seconds (Sampling)
+#> Chain 2:                0.629 seconds (Total)
 #> Chain 2: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
 #> Chain 3: 
-#> Chain 3: Gradient evaluation took 1.6e-05 seconds
-#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.16 seconds.
+#> Chain 3: Gradient evaluation took 1.4e-05 seconds
+#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.14 seconds.
 #> Chain 3: Adjust your expectations accordingly!
 #> Chain 3: 
 #> Chain 3: 
@@ -233,15 +240,15 @@ fit_metad(N ~ 1, sim_metad())
 #> Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 3: 
-#> Chain 3:  Elapsed Time: 0.145 seconds (Warm-up)
-#> Chain 3:                0.195 seconds (Sampling)
-#> Chain 3:                0.34 seconds (Total)
+#> Chain 3:  Elapsed Time: 0.11 seconds (Warm-up)
+#> Chain 3:                0.082 seconds (Sampling)
+#> Chain 3:                0.192 seconds (Total)
 #> Chain 3: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
 #> Chain 4: 
-#> Chain 4: Gradient evaluation took 1.6e-05 seconds
-#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.16 seconds.
+#> Chain 4: Gradient evaluation took 1.4e-05 seconds
+#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.14 seconds.
 #> Chain 4: Adjust your expectations accordingly!
 #> Chain 4: 
 #> Chain 4: 
@@ -258,9 +265,9 @@ fit_metad(N ~ 1, sim_metad())
 #> Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 4: 
-#> Chain 4:  Elapsed Time: 0.124 seconds (Warm-up)
-#> Chain 4:                0.109 seconds (Sampling)
-#> Chain 4:                0.233 seconds (Total)
+#> Chain 4:  Elapsed Time: 0.174 seconds (Warm-up)
+#> Chain 4:                0.125 seconds (Sampling)
+#> Chain 4:                0.299 seconds (Total)
 #> Chain 4: 
 #>  Family: metad__4__normal__absolute__multinomial 
 #>   Links: mu = log 
@@ -271,18 +278,18 @@ fit_metad(N ~ 1, sim_metad())
 #> 
 #> Regression Coefficients:
 #>           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept    -0.56      0.94    -3.07     0.48 1.00     1385      606
+#> Intercept    -0.64      1.53    -4.11     0.51 1.00      931      408
 #> 
 #> Further Distributional Parameters:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> dprime              1.36      0.27     0.82     1.90 1.00     3771     2746
-#> c                   0.05      0.14    -0.22     0.32 1.00     3291     2896
-#> metac2zero1diff     0.67      0.14     0.42     0.96 1.00     3053     2562
-#> metac2zero2diff     0.36      0.11     0.18     0.59 1.00     3223     2297
-#> metac2zero3diff     0.45      0.13     0.22     0.74 1.00     4001     2614
-#> metac2one1diff      0.38      0.10     0.21     0.59 1.00     3001     2750
-#> metac2one2diff      0.52      0.12     0.31     0.78 1.00     3601     2187
-#> metac2one3diff      0.56      0.14     0.31     0.86 1.00     3526     2477
+#> dprime              1.36      0.28     0.81     1.90 1.00     3644     2283
+#> c                   0.05      0.14    -0.22     0.31 1.00     2333     2256
+#> metac2zero1diff     0.67      0.14     0.42     0.97 1.00     2337     2593
+#> metac2zero2diff     0.36      0.11     0.17     0.59 1.00     3323     2239
+#> metac2zero3diff     0.45      0.14     0.21     0.75 1.00     3069     1894
+#> metac2one1diff      0.38      0.10     0.21     0.61 1.00     2550     2282
+#> metac2one2diff      0.52      0.12     0.30     0.77 1.00     3048     2404
+#> metac2one3diff      0.56      0.15     0.31     0.88 1.00     3623     2471
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -304,10 +311,10 @@ fit_metad(
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 1).
 #> Chain 1: Rejecting initial value:
 #> Chain 1:   Error evaluating the log probability at the initial value.
-#> Chain 1: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[6] is -inf, but must be finite! (in 'anon_model', line 43, column 2 to line 46, column 66) (in 'anon_model', line 159, column 6 to column 200)
+#> Chain 1: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[6] is -inf, but must be finite! (in 'anon_model', line 44, column 2 to line 49, column 87) (in 'anon_model', line 162, column 6 to column 200)
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 4.7e-05 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.47 seconds.
+#> Chain 1: Gradient evaluation took 5.5e-05 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.55 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -324,18 +331,18 @@ fit_metad(
 #> Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 0.436 seconds (Warm-up)
-#> Chain 1:                0.658 seconds (Sampling)
-#> Chain 1:                1.094 seconds (Total)
+#> Chain 1:  Elapsed Time: 1.693 seconds (Warm-up)
+#> Chain 1:                0.747 seconds (Sampling)
+#> Chain 1:                2.44 seconds (Total)
 #> Chain 1: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
 #> Chain 2: Rejecting initial value:
 #> Chain 2:   Error evaluating the log probability at the initial value.
-#> Chain 2: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[5] is -inf, but must be finite! (in 'anon_model', line 43, column 2 to line 46, column 66) (in 'anon_model', line 159, column 6 to column 200)
+#> Chain 2: Exception: Exception: multinomial_logit_lpmf: log-probabilities parameter[5] is -inf, but must be finite! (in 'anon_model', line 44, column 2 to line 49, column 87) (in 'anon_model', line 162, column 6 to column 200)
 #> Chain 2: 
-#> Chain 2: Gradient evaluation took 2.8e-05 seconds
-#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.28 seconds.
+#> Chain 2: Gradient evaluation took 2.9e-05 seconds
+#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.29 seconds.
 #> Chain 2: Adjust your expectations accordingly!
 #> Chain 2: 
 #> Chain 2: 
@@ -352,15 +359,15 @@ fit_metad(
 #> Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 0.386 seconds (Warm-up)
-#> Chain 2:                0.747 seconds (Sampling)
-#> Chain 2:                1.133 seconds (Total)
+#> Chain 2:  Elapsed Time: 0.863 seconds (Warm-up)
+#> Chain 2:                0.897 seconds (Sampling)
+#> Chain 2:                1.76 seconds (Total)
 #> Chain 2: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
 #> Chain 3: 
-#> Chain 3: Gradient evaluation took 2.8e-05 seconds
-#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.28 seconds.
+#> Chain 3: Gradient evaluation took 2.7e-05 seconds
+#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.27 seconds.
 #> Chain 3: Adjust your expectations accordingly!
 #> Chain 3: 
 #> Chain 3: 
@@ -377,9 +384,9 @@ fit_metad(
 #> Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 3: 
-#> Chain 3:  Elapsed Time: 0.629 seconds (Warm-up)
-#> Chain 3:                1.068 seconds (Sampling)
-#> Chain 3:                1.697 seconds (Total)
+#> Chain 3:  Elapsed Time: 0.393 seconds (Warm-up)
+#> Chain 3:                0.327 seconds (Sampling)
+#> Chain 3:                0.72 seconds (Total)
 #> Chain 3: 
 #> 
 #> SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
@@ -402,10 +409,16 @@ fit_metad(
 #> Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 4: 
-#> Chain 4:  Elapsed Time: 0.49 seconds (Warm-up)
-#> Chain 4:                1.899 seconds (Sampling)
-#> Chain 4:                2.389 seconds (Total)
+#> Chain 4:  Elapsed Time: 0.887 seconds (Warm-up)
+#> Chain 4:                0.565 seconds (Sampling)
+#> Chain 4:                1.452 seconds (Total)
 #> Chain 4: 
+#> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+#> Running the chains for more iterations may help. See
+#> https://mc-stan.org/misc/warnings.html#bulk-ess
+#> Warning: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+#> Running the chains for more iterations may help. See
+#> https://mc-stan.org/misc/warnings.html#tail-ess
 #>  Family: metad__4__normal__absolute__multinomial 
 #>   Links: mu = log; dprime = identity; c = identity; metac2zero1diff = log; metac2zero2diff = log; metac2one1diff = log 
 #> Formula: N ~ condition 
@@ -420,37 +433,37 @@ fit_metad(
 #> 
 #> Regression Coefficients:
 #>                           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
-#> Intercept                    -1.60      6.69   -20.66     7.74 1.01      528
-#> dprime_Intercept              1.17      0.59     0.05     2.32 1.00     4018
-#> c_Intercept                   0.09      0.29    -0.45     0.65 1.00     2812
-#> metac2zero1diff_Intercept    -1.22      0.55    -2.36    -0.17 1.00     2525
-#> metac2zero2diff_Intercept    -0.27      0.52    -1.30     0.72 1.00     3507
-#> metac2one1diff_Intercept     -1.26      0.56    -2.42    -0.23 1.00     2721
-#> condition                     0.30      4.03    -8.18     9.96 1.01      519
-#> dprime_condition             -0.06      0.37    -0.77     0.67 1.00     3893
-#> c_condition                  -0.02      0.18    -0.37     0.33 1.00     2721
-#> metac2zero1diff_condition     0.30      0.34    -0.36     0.97 1.00     2511
-#> metac2zero2diff_condition    -0.32      0.36    -1.03     0.36 1.00     2839
-#> metac2one1diff_condition      0.37      0.34    -0.27     1.06 1.00     2480
+#> Intercept                    -1.03      5.25   -12.59     8.50 1.02      204
+#> dprime_Intercept              1.19      0.59     0.05     2.35 1.00     4246
+#> c_Intercept                   0.08      0.28    -0.48     0.62 1.00     3644
+#> metac2zero1diff_Intercept    -1.23      0.54    -2.35    -0.21 1.00     3300
+#> metac2zero2diff_Intercept    -0.29      0.53    -1.36     0.72 1.00     4054
+#> metac2one1diff_Intercept     -1.25      0.55    -2.38    -0.23 1.00     2721
+#> condition                     0.06      3.63    -9.04     6.29 1.03      122
+#> dprime_condition             -0.07      0.38    -0.79     0.67 1.00     4188
+#> c_condition                  -0.01      0.18    -0.35     0.33 1.00     3581
+#> metac2zero1diff_condition     0.30      0.33    -0.36     0.95 1.00     3466
+#> metac2zero2diff_condition    -0.31      0.36    -1.02     0.38 1.00     3578
+#> metac2one1diff_condition      0.37      0.33    -0.26     1.03 1.00     2444
 #>                           Tail_ESS
-#> Intercept                      477
-#> dprime_Intercept              3011
-#> c_Intercept                   2801
-#> metac2zero1diff_Intercept     2534
-#> metac2zero2diff_Intercept     3038
-#> metac2one1diff_Intercept      2581
-#> condition                      508
-#> dprime_condition              3014
-#> c_condition                   2669
-#> metac2zero1diff_condition     2526
-#> metac2zero2diff_condition     2596
-#> metac2one1diff_condition      2518
+#> Intercept                       38
+#> dprime_Intercept              2768
+#> c_Intercept                   2873
+#> metac2zero1diff_Intercept     2919
+#> metac2zero2diff_Intercept     2367
+#> metac2one1diff_Intercept      2460
+#> condition                       34
+#> dprime_condition              2695
+#> c_condition                   2947
+#> metac2zero1diff_condition     2907
+#> metac2zero2diff_condition     2716
+#> metac2one1diff_condition      2584
 #> 
 #> Further Distributional Parameters:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> metac2zero3diff     0.55      0.11     0.35     0.78 1.00     3441     2707
-#> metac2one2diff      0.55      0.09     0.38     0.74 1.00     3321     2727
-#> metac2one3diff      0.71      0.14     0.46     1.01 1.00     3257     2379
+#> metac2zero3diff     0.55      0.11     0.36     0.78 1.00     3930     2895
+#> metac2one2diff      0.55      0.10     0.38     0.75 1.00     4284     3223
+#> metac2one3diff      0.71      0.15     0.45     1.03 1.00     3859     2630
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential

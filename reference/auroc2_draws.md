@@ -102,16 +102,16 @@ auroc2_draws(example_model(), newdata)
 #> # Groups:   .row, response [2]
 #>     .row response .draw auroc2
 #>    <int>    <int> <int>  <dbl>
-#>  1     1        0     1  0.659
-#>  2     1        0     2  0.640
-#>  3     1        0     3  0.656
-#>  4     1        0     4  0.690
-#>  5     1        0     5  0.659
-#>  6     1        0     6  0.658
-#>  7     1        0     7  0.671
-#>  8     1        0     8  0.657
-#>  9     1        0     9  0.683
-#> 10     1        0    10  0.651
+#>  1     1        0     1  0.660
+#>  2     1        0     2  0.653
+#>  3     1        0     3  0.694
+#>  4     1        0     4  0.664
+#>  5     1        0     5  0.669
+#>  6     1        0     6  0.653
+#>  7     1        0     7  0.640
+#>  8     1        0     8  0.666
+#>  9     1        0     9  0.655
+#> 10     1        0    10  0.649
 #> # ℹ 1,990 more rows
 
 # use posterior::rvar for additional efficiency
@@ -121,7 +121,7 @@ auroc2_rvars(example_model(), newdata)
 #> # Groups:   .row [1]
 #>    .row response        auroc2
 #>   <int>    <int>    <rvar[1d]>
-#> 1     1        0  0.67 ± 0.017
-#> 2     1        1  0.66 ± 0.017
+#> 1     1        0  0.67 ± 0.016
+#> 2     1        1  0.66 ± 0.016
 # }
 ```

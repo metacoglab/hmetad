@@ -161,6 +161,10 @@ distributions
   : Generate (log) probability simplex over the joint type 1/type 2
   responses
 
+- [`rsmetad_pmf()`](https://metacoglab.github.io/hmetad/reference/rsmetad_pmf.md)
+  : Generate (log) probability simplex over the joint type 1/type 2
+  responses
+
 - [`cov_matrix()`](https://metacoglab.github.io/hmetad/reference/cov_matrix.md)
   : Generate a covariance matrix.
 
