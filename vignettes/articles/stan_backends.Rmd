@@ -6,11 +6,11 @@ The `hmetad` package is a wrapper for the [brms](https://paulbuerkner.com/brms/)
 
 However, Stan has many interfaces with different benefits. For example, users that prefer to work in programming languages other than R can use the function `stancode(model)` on any model fitted with the `hmetad` package to output Stan code which can be used directly in Python, Julia, or MATLAB via the appropriate interface. As another example, the [cmdstanr](https://mc-stan.org/cmdstanr/) interface also works in R (with the optional argument `fit_metad(..., backend = "cmdstanr")`) and tends to provide more efficient code than `rstan`.
 
-Most recently, the [stanli](https://github.com/seantalts/stanli) interface has been released, which uses pre-compiled C++ libraries. By interpreting Stan code directly, the `stanli` backend removes the requirement for a C++ installation and eliminates the time spent compiling models. Moreover, the resulting models tend to fit significantly faster than with other backends. Although the `stanli` backend to `brms` is not yet on CRAN, it is available through the development version of `brms`. 
+Most recently, the [stanli](https://github.com/seantalts/stanli) interface has been released, which uses pre-compiled C++ libraries. By interpreting Stan code directly, the `stanli` backend removes the requirement for a C++ installation and eliminates the time spent compiling models. Moreover, the resulting models tend to fit *significantly* faster than with other backends.
 
-To use the `stanli` backend, first install the development version of `brms`:
+To use the `stanli` backend, first install the latest version of `brms` (must be >= `2.24.0`):
 ```{r, eval=FALSE}
-pak::pak("paul-buerkner/brms")
+pak::pak("brms")
 ```
 
 Next, install the `stanli` package:
