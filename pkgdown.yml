@@ -9,7 +9,7 @@ articles:
   parameterization: parameterization.html
   response_specific: response_specific.html
   articles/stan_backends: stan_backends.html
-last_built: 2026-12-01T15:58Z
+last_built: 2026-12-02T13:34Z
 urls:
   reference: https://metacoglab.github.io/hmetad/reference
   article: https://metacoglab.github.io/hmetad/articles

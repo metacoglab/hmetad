@@ -27,16 +27,14 @@ interface has been released, which uses pre-compiled C++ libraries. By
 interpreting Stan code directly, the `stanli` backend removes the
 requirement for a C++ installation and eliminates the time spent
 compiling models. Moreover, the resulting models tend to fit
-significantly faster than with other backends. Although the `stanli`
-backend to `brms` is not yet on CRAN, it is available through the
-development version of `brms`.
+*significantly* faster than with other backends.
 
-To use the `stanli` backend, first install the development version of
-`brms`:
+To use the `stanli` backend, first install the latest version of `brms`
+(must be \>= `2.24.0`):
 
 ``` r
 
-pak::pak("paul-buerkner/brms")
+pak::pak("brms")
 ```
 
 Next, install the `stanli` package:
