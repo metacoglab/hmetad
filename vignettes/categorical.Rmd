@@ -493,7 +493,7 @@ roc1_rvars(m.categorical, distinct(d, item), re_formula = ~ (1 | item))
 
 
 ## Other benefits
-Aside from representing the data in a more convenient format, the trial-level model is more useful for things like model comparison using the `loo` package, multivariate models, and mediation models. For an example of model comparison, see `vignette("response-specific")`
+Aside from representing the data in a more convenient format, the trial-level model is more useful for things like model comparison using the `loo` package, multivariate models, and mediation models. For an example of model comparison, see `vignette("response_specific")`
 
 
 
