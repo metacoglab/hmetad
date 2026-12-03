@@ -511,7 +511,8 @@ roc1_rvars(m.categorical, distinct(d, item), re_formula = ~ (1 | item))
 Aside from representing the data in a more convenient format, the
 trial-level model is more useful for things like model comparison using
 the `loo` package, multivariate models, and mediation models. For an
-example of model comparison, see `vignette("response-specific")`
+example of model comparison, see
+[`vignette("response_specific")`](https://metacoglab.github.io/hmetad/articles/response_specific.md)
 
 [^1]: Note that in practice, fitting hierarchical models will usually
     require setting informed priors and adjusting the Stan sampler
